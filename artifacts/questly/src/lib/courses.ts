@@ -8,6 +8,7 @@ import {
   type Course,
 } from "@/lib/db";
 import { attemptsRemaining } from "@/lib/scoring";
+import { courseSearchPattern, normaliseCourseCodeForSearch, normaliseCourseSearch } from "@/lib/course-search";
 import { GRADED_ATTEMPT_STATUSES, isGradedStatus } from "@/lib/attempt-status";
 import { paystackConfigured } from "@/lib/paystack";
 import type { CourseChapter, CourseDetail, CourseSummary, Difficulty } from "@/lib/types";
@@ -137,12 +138,13 @@ function buildConditions(filters: CourseFilters) {
 
   // Search matches the stored course name, subject and description, plus the
   // optional course code. Code matching ignores spaces and case on both sides,
-  // so "GST112", "gst 112" and "GST 112" all find the same course. Everything
-  // reads live rows — nothing is hardcoded client-side.
-  const needle = filters.search?.trim();
+  // so "GST112", "gst 112" and "GST 112" all find the same course. Wildcards are
+  // stripped first, so "%" cannot turn a filtered search into the full
+  // catalogue. Everything reads live rows — nothing is hardcoded client-side.
+  const needle = normaliseCourseSearch(filters.search);
   if (needle) {
-    const pattern = `%${needle}%`;
-    const codeNeedle = needle.replace(/\s+/g, "").toLowerCase();
+    const pattern = courseSearchPattern(needle);
+    const codeNeedle = normaliseCourseCodeForSearch(needle);
     const codeCondition = codeNeedle
       ? sql`replace(lower(${coursesTable.code}), ' ', '') like ${`%${codeNeedle}%`}`
       : sql`0`;
