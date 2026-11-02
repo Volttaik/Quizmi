@@ -29,6 +29,10 @@ app. Course and question content is inserted directly into Turso — see
   DACN 206 – Laboratory Accounting course and its 600-question, 6-chapter bank
   (same flags; ₦500 by default, re-runs update the course in place and replace
   its questions)
+- `pnpm --filter @workspace/scripts run ingest:mth101` — parse and ingest the
+  MTH 101 – Elementary Mathematics I course and its 1,000-question, 9-chapter
+  bank (same flags; ₦500 by default, re-runs update the course in place and
+  replace its questions)
 - `pnpm --filter @workspace/scripts run repair:attempts` — re-derive stored
   attempt results from their own answer sheets and move answer-less closed
   attempts to `not_submitted` (idempotent; `-- --dry-run` previews)

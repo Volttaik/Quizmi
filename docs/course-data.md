@@ -117,6 +117,17 @@ creates a second course or duplicate questions. Use
 `pnpm --filter @workspace/scripts run ingest:dacn206 -- --parse-only` to validate
 without writing.
 
+`scripts/src/ingest-mth101.ts` follows the same contract for MTH 101 –
+Elementary Mathematics I: `scripts/content/mth101-questions.txt` holds 1,000
+questions in 9 chapters, the script validates every question against the printed
+answer index in the source file and requires all 1,000 explanations, then upserts
+the course (₦500, banner at `/mth101/banner.webp`) and replaces its questions in
+page-sized batches. It refuses to run when the same course code already exists
+under a different slug. Re-running it updates the course row in place — it never
+creates a second course or duplicate questions. Use
+`pnpm --filter @workspace/scripts run ingest:mth101 -- --parse-only` to validate
+without writing.
+
 ## Example ingestion
 
 ```sql
