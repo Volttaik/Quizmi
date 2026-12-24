@@ -780,15 +780,46 @@ a,
 .hero-stage::before {
   content: "";
   position: absolute;
-  inset: 0;
+  inset: -20% -10% 0;
   pointer-events: none;
-  background-image:
-    linear-gradient(hsl(262 60% 50% / 0.07) 1px, transparent 1px),
-    linear-gradient(90deg, hsl(262 60% 50% / 0.07) 1px, transparent 1px);
-  background-size: 44px 44px;
-  -webkit-mask-image: radial-gradient(70% 70% at 50% 20%, #000 30%, transparent 75%);
-  mask-image: radial-gradient(70% 70% at 50% 20%, #000 30%, transparent 75%);
+  background:
+    linear-gradient(170deg,
+      hsl(262 85% 92% / 0) 0%,
+      hsl(262 85% 90% / 0.55) 18%,
+      hsl(286 80% 93% / 0.5) 34%,
+      hsl(224 85% 93% / 0.45) 50%,
+      hsl(262 85% 91% / 0.5) 66%,
+      hsl(286 80% 94% / 0.4) 82%,
+      hsl(262 85% 92% / 0) 100%);
+  background-size: 100% 300%;
+  filter: blur(30px);
+  -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 55%, transparent 100%);
+  animation: flag-flow 14s ease-in-out infinite;
 }
+.dark .hero-stage::before {
+  background:
+    linear-gradient(170deg,
+      hsl(262 60% 30% / 0) 0%,
+      hsl(262 60% 30% / 0.5) 20%,
+      hsl(286 55% 28% / 0.45) 40%,
+      hsl(224 60% 28% / 0.4) 60%,
+      hsl(262 60% 30% / 0.45) 80%,
+      hsl(262 60% 30% / 0) 100%);
+  background-size: 100% 300%;
+}
+@keyframes flag-flow {
+  0% { background-position: 50% 0%; transform: skewY(0deg) scaleX(1); }
+  25% { transform: skewY(-2deg) scaleX(1.03); }
+  50% { background-position: 50% 100%; transform: skewY(1.5deg) scaleX(1); }
+  75% { transform: skewY(-1deg) scaleX(1.02); }
+  100% { background-position: 50% 0%; transform: skewY(0deg) scaleX(1); }
+}
+.hero-stage > * { position: relative; z-index: 1; }
+/* Clean surfaces: no dot meshes or patterns anywhere. */
+.dotted-edge::before,
+.dotted-edge-tl::before { display: none; }
+.paper-dots { background-image: none; }
 .dark .hero-stage {
   background: linear-gradient(180deg, hsl(262 40% 12%) 0%, hsl(var(--background)) 78%);
 }
