@@ -885,7 +885,7 @@ export default function ExamPage() {
   if (terminated && attempt) {
     return (
       <div className="mx-auto max-w-md px-4 py-20 text-center sm:py-24">
-        <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-[5px] bg-destructive/10 text-destructive shadow-sm">
+        <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-destructive/10 text-destructive shadow-sm">
           <ShieldAlert className="h-6 w-6" />
         </span>
         <h1 className="mt-5 text-xl font-semibold sm:text-2xl">This attempt has ended</h1>
@@ -908,7 +908,7 @@ export default function ExamPage() {
   if (loadError || !attempt || !question) {
     return (
       <div className="mx-auto max-w-md px-4 py-20 text-center sm:py-24">
-        <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-[5px] bg-destructive/10 text-destructive shadow-sm">
+        <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-destructive/10 text-destructive shadow-sm">
           <AlertTriangle className="h-6 w-6" />
         </span>
         <h1 className="mt-5 text-xl font-semibold sm:text-2xl">We couldn’t open that quiz</h1>
@@ -1155,7 +1155,7 @@ export default function ExamPage() {
             </h1>
 
             {question.imageUrl && (
-              <div className="mt-4 overflow-hidden rounded-[5px] border border-border bg-card">
+              <div className="mt-4 overflow-hidden rounded-2xl border border-border bg-card">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={question.imageUrl}
@@ -1310,7 +1310,7 @@ export default function ExamPage() {
               <div
                 role="dialog"
                 aria-label="Study suggestion"
-                className="animate-fade-up mt-5 flex items-start gap-3 rounded-[5px] border border-border bg-card px-4 py-3.5 shadow-sm"
+                className="animate-fade-up mt-5 flex items-start gap-3 rounded-2xl border border-border bg-card px-4 py-3.5 shadow-sm"
               >
                 <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-warning" />
                 <div className="min-w-0 flex-1">
@@ -1345,7 +1345,7 @@ export default function ExamPage() {
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0 }}
                   transition={{ duration: 0.2, ease }}
-                  className="mt-5 rounded-[5px] border border-destructive/30 bg-destructive/10 px-4 py-3 text-sm text-destructive"
+                  className="mt-5 rounded-2xl border border-destructive/30 bg-destructive/10 px-4 py-3 text-sm text-destructive"
                   role="alert"
                 >
                   {answerError}
@@ -1354,7 +1354,7 @@ export default function ExamPage() {
             </AnimatePresence>
 
             {submitError && (
-              <div className="mt-5 flex flex-wrap items-center gap-3 rounded-[5px] border border-destructive/30 bg-destructive/10 px-4 py-3 text-sm text-destructive">
+              <div className="mt-5 flex flex-wrap items-center gap-3 rounded-2xl border border-destructive/30 bg-destructive/10 px-4 py-3 text-sm text-destructive">
                 <span className="flex-1">{submitError}</span>
                 <Button
                   size="sm"
@@ -1369,7 +1369,7 @@ export default function ExamPage() {
             )}
 
             {expired && (
-              <p className="mt-5 flex items-center gap-2 rounded-[5px] bg-secondary px-4 py-3 text-sm">
+              <p className="mt-5 flex items-center gap-2 rounded-2xl bg-secondary px-4 py-3 text-sm">
                 <Clock className="h-4 w-4" />
                 {submittingAttempt ? "Time is up. Submitting your answers…" : "Time is up."}
               </p>

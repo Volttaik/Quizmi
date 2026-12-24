@@ -63,7 +63,7 @@
   --ring: 262 83% 58%;
 
   /* Content surfaces use 5px; buttons/controls use a full pill. */
-  --radius: 0.3125rem;
+  --radius: 1rem;
 
   --sidebar-background: 258 40% 98%;
   --sidebar-foreground: 258 40% 12%;
@@ -88,11 +88,11 @@
      question text only via the generated `font-question` utility. */
   --font-question: "Carlito", "Calibri", ui-sans-serif, system-ui, sans-serif;
 
-  --shadow-sm: 0 1px 2px hsl(258 45% 12% / 0.06);
-  --shadow: 0 2px 8px hsl(258 45% 12% / 0.06);
-  --shadow-md: 0 6px 20px -6px hsl(258 45% 12% / 0.12);
-  --shadow-lg: 0 18px 40px -16px hsl(258 45% 12% / 0.2);
-  --shadow-xl: 0 30px 60px -24px hsl(258 45% 12% / 0.28);
+  --shadow-sm: 0 1px 2px hsl(258 45% 12% / 0.04), 0 1px 3px hsl(258 45% 12% / 0.04);
+  --shadow: 0 2px 4px -1px hsl(258 45% 12% / 0.04), 0 6px 16px -4px hsl(262 50% 25% / 0.08);
+  --shadow-md: 0 0 0 1px hsl(258 40% 20% / 0.03), 0 4px 10px -2px hsl(258 50% 20% / 0.05), 0 14px 32px -10px hsl(262 60% 30% / 0.14);
+  --shadow-lg: 0 0 0 1px hsl(258 40% 20% / 0.03), 0 10px 24px -6px hsl(258 50% 20% / 0.08), 0 28px 56px -18px hsl(262 70% 35% / 0.24);
+  --shadow-xl: 0 0 0 1px hsl(258 40% 20% / 0.03), 0 18px 36px -10px hsl(258 50% 20% / 0.1), 0 40px 80px -24px hsl(262 70% 35% / 0.32);
 
 
 }
@@ -187,14 +187,14 @@
 
   /* Lumio's flattened radius scale: one 5px surface radius and one pill. */
   --radius-none: 0px;
-  --radius-xs: 5px;
-  --radius-sm: 5px;
-  --radius-md: 5px;
-  --radius-lg: 5px;
-  --radius-xl: 5px;
-  --radius-2xl: 5px;
-  --radius-3xl: 5px;
-  --radius-4xl: 5px;
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-2xl: 24px;
+  --radius-3xl: 28px;
+  --radius-4xl: 32px;
   --radius-pill: 50px;
 
   --shadow-2xs: var(--shadow-2xs);
@@ -591,8 +591,9 @@
 }
 .skeleton {
   background: hsl(var(--muted));
-  border-radius: 5px;
-  animation: skeleton-pulse 1.4s ease-in-out infinite;
+  border-radius: 1rem;
+  position: relative;
+  overflow: hidden;
 }
 @keyframes skeleton-pulse {
   0%,
@@ -614,7 +615,7 @@
   }
 }
 .animate-fade-up {
-  animation: fade-up 0.3s cubic-bezier(0.4, 0, 0.2, 1) both;
+  animation: fade-up 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 @keyframes pop-in {
   from {
@@ -627,7 +628,7 @@
   }
 }
 .animate-pop {
-  animation: pop-in 0.22s cubic-bezier(0.4, 0, 0.2, 1) both;
+  animation: pop-in 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) both;
 }
 @keyframes shake-soft {
   0%,
@@ -669,4 +670,103 @@ button,
 a,
 [role="button"] {
   cursor: pointer;
+}
+
+/* ─── Soft "app" surfaces (HeroUI-style) ─────────────────────────────────
+   One elevated card language for the whole app: generous radius, a hairline
+   ring instead of a hard border, and a layered violet-tinted shadow. */
+:root {
+  --shadow-card: 0 0 0 1px hsl(258 40% 20% / 0.04), 0 2px 6px -1px hsl(258 50% 20% / 0.05),
+    0 12px 30px -12px hsl(262 60% 35% / 0.16);
+}
+.dark {
+  --shadow-card: 0 0 0 1px hsl(0 0% 100% / 0.06), 0 2px 6px -1px hsl(0 0% 0% / 0.4),
+    0 16px 36px -14px hsl(0 0% 0% / 0.6);
+}
+.soft-card {
+  background-color: hsl(var(--card));
+  color: hsl(var(--card-foreground));
+  border-radius: 1.5rem;
+  box-shadow: var(--shadow-card);
+}
+.soft-card-hover {
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.soft-card-hover:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-lg);
+}
+.soft-card-hover:active {
+  transform: translateY(-1px) scale(0.99);
+}
+
+/* Illustrations ship on white: multiply melts the white into whatever soft
+   surface they sit on. In dark mode they sit on their own light tile. */
+.illustration {
+  mix-blend-mode: multiply;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+.illus-tile {
+  border-radius: 1.5rem;
+  background:
+    radial-gradient(80% 70% at 50% 40%, hsl(262 80% 96%), transparent 75%),
+    hsl(0 0% 100%);
+  padding: 1rem;
+}
+.dark .illustration {
+  mix-blend-mode: normal;
+  border-radius: 1.75rem;
+}
+.dark .illus-tile {
+  background: hsl(262 60% 96%);
+}
+
+/* Skeleton shimmer */
+.skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, hsl(0 0% 100% / 0.6), transparent);
+  animation: skeleton-shimmer 1.5s ease-in-out infinite;
+}
+.dark .skeleton::after {
+  background: linear-gradient(90deg, transparent, hsl(0 0% 100% / 0.06), transparent);
+}
+@keyframes skeleton-shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+/* Correct-answer celebration helpers */
+@keyframes correct-pop {
+  0% {
+    transform: scale(1);
+  }
+  35% {
+    transform: scale(1.025);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+.animate-correct-pop {
+  animation: correct-pop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+@keyframes slide-in-right {
+  from {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+.animate-slide-in {
+  animation: slide-in-right 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
