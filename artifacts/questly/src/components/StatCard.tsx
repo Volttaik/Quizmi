@@ -15,18 +15,18 @@ export default function StatCard({
 }) {
   const toneClasses =
     tone === "good"
-      ? "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400"
+      ? "bg-success/10 text-success"
       : tone === "warn"
-        ? "bg-amber-500/10 text-amber-600 dark:text-amber-400"
-        : "bg-primary/10 text-primary";
+        ? "bg-warning/15 text-warning"
+        : "bg-accent-soft text-accent-soft-foreground";
 
   return (
-    <div className="rounded-2xl border border-border/70 bg-card p-4 shadow-sm">
-      <div className={`mb-3 inline-flex h-9 w-9 items-center justify-center rounded-xl ${toneClasses}`}>
-        <Icon className="h-4.5 w-4.5" strokeWidth={1.9} />
+    <div className="soft-card soft-card-hover rounded-3xl p-5">
+      <div className={"mb-4 inline-flex h-10 w-10 items-center justify-center rounded-2xl " + toneClasses}>
+        <Icon className="h-5 w-5" strokeWidth={2} />
       </div>
-      <p className="text-2xl font-extrabold leading-none text-card-foreground">{value}</p>
-      <p className="mt-1 text-xs font-semibold text-muted-foreground">{label}</p>
+      <p className="text-2xl font-extrabold leading-none tracking-tight text-card-foreground">{value}</p>
+      <p className="mt-1.5 text-xs font-semibold text-muted-foreground">{label}</p>
       {hint && <p className="mt-0.5 text-[11px] text-muted-foreground/80">{hint}</p>}
     </div>
   );

@@ -55,6 +55,20 @@ export default function AnswerReveal({
     <div className="pointer-events-none absolute inset-0 z-10 overflow-visible" aria-hidden>
       {correct ? (
         <>
+          {/* Soft success halo that ripples out from the answer */}
+          <motion.span
+            className="absolute -inset-1 rounded-[1.1rem] ring-2 ring-success/60"
+            initial={{ opacity: 0.9, scale: 0.98 }}
+            animate={{ opacity: 0, scale: 1.05 }}
+            transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
+          />
+          <motion.span
+            className="absolute -inset-px rounded-[1rem] bg-success/[0.06]"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: [0, 1, 0.5] }}
+            transition={{ duration: 0.6 }}
+          />
+
           {/* The stamp */}
           <motion.div
             className="absolute -right-2 -top-9"
