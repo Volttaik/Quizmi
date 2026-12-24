@@ -245,3 +245,66 @@ export const attemptsTable = sqliteTable(
 
 export type Attempt = typeof attemptsTable.$inferSelect;
 export type InsertAttempt = typeof attemptsTable.$inferInsert;
+
+/* ────────────────────────────────────────────────────────────────────────────
+ * Problem questions
+ *
+ * Scenario-based (essay) questions answered in free text. Each carries a
+ * marking scheme in one fixed format: sections (issues, rules, application,
+ * conclusion, presentation), each with marked points. Answers are graded
+ * against that scheme and every graded answer is kept.
+ * ──────────────────────────────────────────────────────────────────────────── */
+
+export type ProblemSchemePoint = { point: string; marks: number; authorities?: string[] };
+export type ProblemSchemeSection = {
+  key: string;
+  label: string;
+  marks: number;
+  points: ProblemSchemePoint[];
+};
+export type ProblemMarkingScheme = { version: number; total: number; sections: ProblemSchemeSection[] };
+
+export const problemQuestionsTable = sqliteTable(
+  "problem_questions",
+  {
+    id: integer("id").primaryKey({ autoIncrement: true }),
+    courseId: integer("course_id")
+      .notNull()
+      .references(() => coursesTable.id, { onDelete: "cascade" }),
+    chapterNumber: integer("chapter_number").notNull().default(0),
+    chapterTitle: text("chapter_title").notNull().default(""),
+    title: text("title").notNull(),
+    scenario: text("scenario").notNull(),
+    question: text("question").notNull(),
+    marks: integer("marks").notNull().default(20),
+    markingScheme: text("marking_scheme", { mode: "json" }).notNull().$type<ProblemMarkingScheme>(),
+    modelAnswer: text("model_answer").notNull().default(""),
+    orderIndex: integer("order_index").notNull().default(0),
+  },
+  (t) => [index("problem_questions_course_idx").on(t.courseId, t.chapterNumber)]
+);
+
+export type ProblemQuestion = typeof problemQuestionsTable.$inferSelect;
+
+export const problemAnswersTable = sqliteTable(
+  "problem_answers",
+  {
+    id: integer("id").primaryKey({ autoIncrement: true }),
+    userId: integer("user_id")
+      .notNull()
+      .references(() => usersTable.id, { onDelete: "cascade" }),
+    problemId: integer("problem_id")
+      .notNull()
+      .references(() => problemQuestionsTable.id, { onDelete: "cascade" }),
+    answer: text("answer").notNull(),
+    score: integer("score").notNull().default(0),
+    totalMarks: integer("total_marks").notNull().default(0),
+    percentage: integer("percentage").notNull().default(0),
+    feedback: text("feedback", { mode: "json" }).notNull().$type<unknown>(),
+    gradedBy: text("graded_by").notNull().default("ai"),
+    createdAt: text("created_at").notNull().default(createdAt),
+  },
+  (t) => [index("problem_answers_user_idx").on(t.userId, t.problemId)]
+);
+
+export type ProblemAnswer = typeof problemAnswersTable.$inferSelect;

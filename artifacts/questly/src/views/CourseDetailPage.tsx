@@ -23,6 +23,7 @@ import {
 } from "@gravity-ui/icons";
 import ButtonLink from "@/components/ui/ButtonLink";
 import ShareCourseButton from "@/components/ShareCourseButton";
+import ProblemQuestionsEntry from "@/components/ProblemQuestionsEntry";
 import { formatDate, formatPrice } from "@/lib/format";
 import type { CourseDetail } from "@/lib/types";
 
@@ -374,6 +375,8 @@ export default function CourseDetailPage() {
                 </ul>
               </section>
             )}
+
+            <ProblemQuestionsEntry slug={course.slug} />
 
             <section className="mt-10">
               <h2 className="font-display text-[1.35rem] font-semibold text-foreground">
