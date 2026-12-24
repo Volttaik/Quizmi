@@ -113,10 +113,10 @@ export default function NotificationsPage() {
         </p>
 
         {/* Reminder */}
-        <div className="mb-4 rounded-2xl border border-border/70 bg-card p-4">
+        <div className="mb-4 rounded-[5px] border border-border/70 bg-card p-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2.5">
-              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-primary/10 text-primary">
+              <div className="flex h-9 w-9 items-center justify-center rounded-[5px] bg-primary/10 text-primary">
                 <Clock className="h-4 w-4" />
               </div>
               <div>
@@ -155,7 +155,7 @@ export default function NotificationsPage() {
                       type="button"
                       onClick={() => update({ reminderTime: time })}
                       aria-pressed={prefs.reminderTime === time}
-                      className={`rounded-xl py-1.5 text-xs font-bold transition-colors ${
+                      className={`rounded-[5px] py-1.5 text-xs font-bold transition-colors ${
                         prefs.reminderTime === time
                           ? "bg-primary text-primary-foreground"
                           : "bg-muted text-muted-foreground hover:bg-muted/80"
@@ -187,7 +187,7 @@ export default function NotificationsPage() {
                               : [...prefs.reminderDays, index].sort(),
                           })
                         }
-                        className={`flex-1 rounded-xl py-1.5 text-[11px] font-bold transition-colors ${
+                        className={`flex-1 rounded-[5px] py-1.5 text-[11px] font-bold transition-colors ${
                           active
                             ? "bg-primary text-primary-foreground"
                             : "bg-muted text-muted-foreground"
@@ -204,13 +204,13 @@ export default function NotificationsPage() {
         </div>
 
         {/* Toggles */}
-        <div className="overflow-hidden rounded-2xl border border-border/70 bg-card">
+        <div className="overflow-hidden rounded-[5px] border border-border/70 bg-card">
           {OPTIONS.map(({ icon: Icon, label, description, key, color }) => (
             <div
               key={key}
               className="flex items-center gap-3 border-b border-border/60 px-4 py-3.5 last:border-0"
             >
-              <div className={`flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-xl ${color}`}>
+              <div className={`flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-[5px] ${color}`}>
                 <Icon className="h-4 w-4" />
               </div>
               <div className="min-w-0 flex-1">

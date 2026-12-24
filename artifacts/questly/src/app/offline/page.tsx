@@ -6,12 +6,12 @@ import { QuizmiWordmark } from "@/components/QuizmiLogo";
 export default function OfflinePage() {
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
-      <div className="w-full max-w-sm rounded-2xl border border-border bg-card p-8 text-center">
+      <div className="w-full max-w-sm rounded-[5px] border border-border bg-card p-8 text-center">
         <div className="mb-6 flex justify-center">
           <QuizmiWordmark size={28} />
         </div>
 
-        <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-xl bg-accent text-accent-foreground">
+        <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-[5px] bg-accent text-accent-foreground">
           <WifiOff className="h-6 w-6" />
         </div>
 

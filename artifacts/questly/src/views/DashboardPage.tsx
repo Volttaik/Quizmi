@@ -19,7 +19,7 @@ import {
 
 import Avatar from "@/components/Avatar";
 import CourseCard from "@/components/CourseCard";
-import { Float, Reveal, Stagger, StaggerItem, ease } from "@/components/Motion";
+import { Reveal, Stagger, StaggerItem, ease } from "@/components/Motion";
 import { Button } from "@/components/ui/button";
 import { formatRelative } from "@/lib/format";
 import { attemptStatusMeta } from "@/lib/attempt-status";
@@ -38,8 +38,8 @@ function Stat({
   tone: string;
 }) {
   return (
-    <div className="soft-card soft-card-hover h-full rounded-3xl p-4 sm:p-5">
-      <span className={"flex h-10 w-10 items-center justify-center rounded-2xl " + tone}>
+    <div className="soft-card soft-card-hover h-full rounded-[5px] p-4 sm:p-5">
+      <span className={"flex h-10 w-10 items-center justify-center rounded-[5px] " + tone}>
         <Icon className="h-5 w-5" />
       </span>
       <p className="mt-3 text-2xl font-extrabold tracking-tight">{value}</p>
@@ -90,15 +90,15 @@ export default function DashboardPage() {
   if (loading) {
     return (
       <main className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
-        <div className="skeleton h-48 rounded-[2rem]" />
+        <div className="skeleton h-48 rounded-[5px]" />
         <div className="mt-6 grid grid-cols-3 gap-4">
-          <div className="skeleton h-28 rounded-3xl" />
-          <div className="skeleton h-28 rounded-3xl" />
-          <div className="skeleton h-28 rounded-3xl" />
+          <div className="skeleton h-28 rounded-[5px]" />
+          <div className="skeleton h-28 rounded-[5px]" />
+          <div className="skeleton h-28 rounded-[5px]" />
         </div>
         <div className="mt-6 grid gap-6 lg:grid-cols-3">
-          <div className="skeleton h-80 rounded-[1.6rem] lg:col-span-2" />
-          <div className="skeleton h-80 rounded-3xl" />
+          <div className="skeleton h-80 rounded-[5px] lg:col-span-2" />
+          <div className="skeleton h-80 rounded-[5px]" />
         </div>
       </main>
     );
@@ -107,7 +107,7 @@ export default function DashboardPage() {
   if (error) {
     return (
       <main className="mx-auto max-w-md px-4 py-24 text-center">
-        <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-destructive/10 text-destructive">
+        <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-[5px] bg-destructive/10 text-destructive">
           <LayoutDashboard className="h-6 w-6" />
         </span>
         <h1 className="mt-5 text-xl font-semibold sm:text-2xl">
@@ -142,8 +142,7 @@ export default function DashboardPage() {
   return (
     <main className="mx-auto max-w-6xl overflow-x-clip px-4 py-8 sm:px-6 sm:py-10">
       {/* Welcome banner */}
-      <Reveal className="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-accent-soft via-card to-secondary p-6 shadow-[var(--shadow-card)] sm:p-8">
-        <div aria-hidden className="hero-orb orb-float-slow -right-20 -top-24 h-64 w-64 opacity-40" />
+      <Reveal className="relative overflow-hidden rounded-[5px] bg-gradient-to-br from-accent-soft to-card p-6 shadow-[var(--shadow-card)] sm:p-8">
         <div className="relative grid items-center gap-6 sm:grid-cols-[1fr_auto]">
           <div className="min-w-0">
             <div className="flex items-center gap-3.5">
@@ -178,14 +177,10 @@ export default function DashboardPage() {
               </Button>
             </div>
           </div>
-          <Float className="hidden sm:block" distance={7} duration={6}>
+          <div className="hidden w-56 overflow-hidden rounded-[5px] bg-white shadow-[var(--shadow-card)] sm:block lg:w-72">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="https://images.fillout.com/963429/25a30c992be008ed/generated-images/3b1rWL3tb8GhqaqTF9JdKQ/img_ZOsiD5zAc_OSdu53.jpg"
-              alt="A student practising on a laptop"
-              className="illustration w-56 lg:w-72"
-            />
-          </Float>
+            <img src="https://images.fillout.com/963429/25a30c992be008ed/generated-images/3b1rWL3tb8GhqaqTF9JdKQ/img_ZOsiD5zAc_OSdu53.jpg" alt="A student practising on a laptop" className="illustration" />
+          </div>
         </div>
       </Reveal>
 
@@ -224,12 +219,12 @@ export default function DashboardPage() {
             <CourseCard course={featured} />
           </Reveal>
         ) : (
-          <Reveal delay={0.1} className="soft-card rounded-[2rem] p-8 text-center lg:col-span-2">
+          <Reveal delay={0.1} className="soft-card rounded-[5px] p-8 text-center lg:col-span-2">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="https://images.fillout.com/963429/25a30c992be008ed/generated-images/kqE6DJfVb4kfyvFpXrANWB/img_Gbb060i8mogzy-Zs.jpg"
               alt=""
-              className="illustration mx-auto w-40 sm:w-48"
+              className="illustration mx-auto !w-40 sm:!w-48"
             />
             <h2 className="mt-2 text-base font-semibold sm:text-lg">No unlocked courses yet</h2>
             <p className="mx-auto mt-1 max-w-sm text-sm text-muted-foreground">
@@ -245,10 +240,10 @@ export default function DashboardPage() {
           </Reveal>
         )}
 
-        <Reveal delay={0.15} className="soft-card min-w-0 self-start rounded-3xl p-5 sm:p-6">
+        <Reveal delay={0.15} className="soft-card min-w-0 self-start rounded-[5px] p-5 sm:p-6">
           <h2 className="font-sans text-base font-bold tracking-tight">By subject</h2>
           {data.subjectPerformance.length === 0 ? (
-            <div className="mt-5 rounded-2xl bg-muted/60 p-6 text-center">
+            <div className="mt-5 rounded-[5px] bg-muted/60 p-6 text-center">
               <Target className="mx-auto h-5 w-5 text-muted-foreground" />
               <p className="mt-2 text-sm font-semibold">Progress starts with a result</p>
               <p className="mx-auto mt-1 max-w-xs text-sm text-muted-foreground">
@@ -282,7 +277,7 @@ export default function DashboardPage() {
         </Reveal>
       </div>
 
-      <Reveal className="soft-card mt-6 min-w-0 rounded-3xl p-5 sm:p-6">
+      <Reveal className="soft-card mt-6 min-w-0 rounded-[5px] p-5 sm:p-6">
         <div className="flex items-center justify-between gap-3">
           <h2 className="font-sans text-base font-bold tracking-tight">Recent sessions</h2>
           {hasActivity && (
@@ -293,7 +288,7 @@ export default function DashboardPage() {
         </div>
 
         {data.recentResults.length === 0 ? (
-          <div className="mt-5 rounded-2xl bg-muted/60 p-6 text-center">
+          <div className="mt-5 rounded-[5px] bg-muted/60 p-6 text-center">
             <p className="text-sm font-semibold">No sessions yet</p>
             <p className="mx-auto mt-1 max-w-xs text-sm text-muted-foreground">
               Your first quiz is one click away. Pick a few questions and see how you do.
@@ -316,9 +311,9 @@ export default function DashboardPage() {
                       ? "/exam/" + result.attemptId
                       : "/results/" + result.attemptId
                   }
-                  className="group flex items-center justify-between gap-3 rounded-2xl px-3 py-3 transition-colors duration-200 hover:bg-accent-soft/60"
+                  className="group flex items-center justify-between gap-3 rounded-[5px] px-3 py-3 transition-colors duration-200 hover:bg-accent-soft/60"
                 >
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-accent-soft text-accent-soft-foreground">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[5px] bg-accent-soft text-accent-soft-foreground">
                     <BookOpen className="h-4 w-4" />
                   </span>
                   <div className="min-w-0 flex-1">
@@ -383,7 +378,7 @@ export default function DashboardPage() {
         </form>
 
         {data.recommended.length === 0 ? (
-          <p className="mt-5 rounded-3xl bg-muted/60 p-6 text-center text-sm text-muted-foreground">
+          <p className="mt-5 rounded-[5px] bg-muted/60 p-6 text-center text-sm text-muted-foreground">
             Every published course is already in your library, or the catalogue is empty.
           </p>
         ) : (
@@ -397,7 +392,7 @@ export default function DashboardPage() {
         )}
       </section>
 
-      <p className="mt-10 flex items-center gap-3 rounded-2xl bg-muted/70 px-5 py-4 text-xs text-muted-foreground">
+      <p className="mt-10 flex items-center gap-3 rounded-[5px] bg-muted/70 px-5 py-4 text-xs text-muted-foreground">
         <Clock className="h-4 w-4 shrink-0" />
         Leaving an unfinished assessment ends it. Starting again begins at the first question with a
         fresh timer.

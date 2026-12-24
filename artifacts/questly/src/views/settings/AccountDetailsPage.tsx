@@ -65,11 +65,11 @@ export default function AccountDetailsPage() {
           <p className="text-sm text-muted-foreground">Your account information</p>
         </div>
 
-        <div className="bg-card rounded-2xl border border-border/40 shadow-sm overflow-hidden mb-4">
+        <div className="bg-card rounded-[5px] border border-border/40 shadow-sm overflow-hidden mb-4">
           {/* Editable Name Row */}
           <div className="px-4 py-3.5 border-b border-border/30">
             <div className="flex items-start gap-3">
-              <div className="w-8 h-8 rounded-xl bg-primary/10 flex items-center justify-center flex-shrink-0 mt-0.5">
+              <div className="w-8 h-8 rounded-[5px] bg-primary/10 flex items-center justify-center flex-shrink-0 mt-0.5">
                 <User className="w-4 h-4 text-primary" />
               </div>
               <div className="flex-1 min-w-0">
@@ -130,7 +130,7 @@ export default function AccountDetailsPage() {
 function DetailRow({ icon: Icon, label, value }: { icon: React.ElementType; label: string; value: string }) {
   return (
     <div className="flex items-center gap-3 px-4 py-3.5 border-b border-border/30 last:border-0">
-      <div className="w-8 h-8 rounded-xl bg-primary/10 flex items-center justify-center flex-shrink-0">
+      <div className="w-8 h-8 rounded-[5px] bg-primary/10 flex items-center justify-center flex-shrink-0">
         <Icon className="w-4 h-4 text-primary" />
       </div>
       <div className="flex-1 min-w-0">

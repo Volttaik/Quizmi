@@ -25,9 +25,8 @@ function fallbackFor(course: CourseSummary) {
 }
 
 /**
- * A soft, app-like course tile: the banner sits inset in the card with its
- * own rounded corners and always fills its frame (object-cover), so there are
- * never coloured bars around the image.
+ * Course tile: the banner runs edge to edge at its natural height, so the
+ * whole image always shows with no crop and no empty space around it.
  */
 export default function CourseCard({ course }: { course: CourseSummary }) {
   const [coverOk, setCoverOk] = useState(true);
@@ -47,16 +46,16 @@ export default function CourseCard({ course }: { course: CourseSummary }) {
       whileHover={{ y: -4 }}
       whileTap={{ scale: 0.985 }}
       transition={spring}
-      className="group soft-card flex h-full flex-col overflow-hidden rounded-[1.6rem] p-2 transition-shadow duration-300 hover:shadow-[var(--shadow-lg)]"
+      className="group soft-card flex h-full flex-col overflow-hidden transition-shadow duration-300 hover:shadow-[var(--shadow-lg)]"
     >
-      <div className="relative shrink-0 overflow-hidden rounded-[1.15rem]">
+      <div className="relative shrink-0 overflow-hidden">
         <Link
           href={href}
           className="block focus-visible:outline-none"
           aria-label={course.title + (course.code ? " (" + course.code + ")" : "")}
         >
           {course.coverImageUrl && coverOk ? (
-            <div className="relative aspect-[16/9] w-full overflow-hidden bg-muted">
+            <div className={cn("relative w-full overflow-hidden bg-muted", !loaded && "aspect-[16/9]")}>
               {!loaded && <div aria-hidden className="skeleton absolute inset-0 !rounded-none" />}
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
@@ -67,7 +66,7 @@ export default function CourseCard({ course }: { course: CourseSummary }) {
                 onLoad={() => setLoaded(true)}
                 onError={() => setCoverOk(false)}
                 className={cn(
-                  "absolute inset-0 h-full w-full object-cover object-center transition-[transform,opacity] duration-700 ease-out group-hover:scale-[1.05]",
+                  "block h-auto w-full transition-[transform,opacity] duration-700 ease-out group-hover:scale-[1.03]",
                   loaded ? "opacity-100" : "opacity-0"
                 )}
               />
@@ -100,7 +99,7 @@ export default function CourseCard({ course }: { course: CourseSummary }) {
         />
       </div>
 
-      <div className="flex flex-1 flex-col px-3 pb-3 pt-4">
+      <div className="flex flex-1 flex-col p-5">
         <div className="flex items-start justify-between gap-3">
           <div className="min-w-0">
             <h3 className="font-sans text-[17px] font-bold leading-snug tracking-tight">{course.title}</h3>

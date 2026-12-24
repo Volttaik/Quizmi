@@ -16,7 +16,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
     return (
       <div className="mx-auto max-w-5xl px-4 py-10">
         <div className="skeleton h-8 w-48 rounded-lg" />
-        <div className="skeleton mt-6 h-40 rounded-2xl" />
+        <div className="skeleton mt-6 h-40 rounded-[5px]" />
       </div>
     );
   }

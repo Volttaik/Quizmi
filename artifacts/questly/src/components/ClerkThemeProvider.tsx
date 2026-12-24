@@ -13,14 +13,14 @@ const SHARED = {
   },
   elements: {
     rootBox: "w-full flex justify-center",
-    cardBox: "w-full max-w-[440px] overflow-hidden rounded-2xl",
+    cardBox: "w-full max-w-[440px] overflow-hidden rounded-[5px]",
     card: "!shadow-none !border-0 !bg-transparent !rounded-none",
     footer: "!shadow-none !border-0 !bg-transparent !rounded-none",
     footerAction: "rounded-b-2xl",
     formButtonPrimary:
-      "!bg-[#7c3aed] hover:!bg-[#6d28d9] rounded-xl font-semibold normal-case shadow-none",
-    formFieldInput: "rounded-xl",
-    socialButtonsBlockButton: "rounded-xl",
+      "!bg-[#7c3aed] hover:!bg-[#6d28d9] rounded-[5px] font-semibold normal-case shadow-none",
+    formFieldInput: "rounded-[5px]",
+    socialButtonsBlockButton: "rounded-[5px]",
     headerTitle: "font-bold tracking-tight",
   },
 };

@@ -95,7 +95,7 @@ function Ring({ pct }: { pct: number }) {
 function OptionList({ question }: { question: ResultQuestion }) {
   if (question.options.length === 0) {
     return (
-      <p className="mt-3 rounded-2xl bg-muted px-3 py-2 text-xs text-muted-foreground">
+      <p className="mt-3 rounded-[5px] bg-muted px-3 py-2 text-xs text-muted-foreground">
         The options for this question were not stored with the attempt.
       </p>
     );
@@ -109,7 +109,7 @@ function OptionList({ question }: { question: ResultQuestion }) {
         return (
           <li
             key={`${question.id}-${index}`}
-            className={`flex items-start gap-2.5 rounded-2xl border px-3 py-2 text-sm ${
+            className={`flex items-start gap-2.5 rounded-[5px] border px-3 py-2 text-sm ${
               isCorrect
                 ? "border-success/40 bg-success-soft"
                 : isSelected
@@ -278,7 +278,7 @@ export default function ResultPage() {
   if (inProgress) {
     return (
       <div className="mx-auto max-w-md px-4 py-24 text-center">
-        <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-secondary">
+        <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-[5px] bg-secondary">
           <Clock className="h-6 w-6" />
         </span>
         <h1 className="mt-5 text-xl font-semibold sm:text-2xl">This attempt is still running</h1>
@@ -295,7 +295,7 @@ export default function ResultPage() {
   if (error || !result) {
     return (
       <div className="mx-auto max-w-md px-4 py-24 text-center">
-        <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-destructive/10 text-destructive">
+        <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-[5px] bg-destructive/10 text-destructive">
           <AlertTriangle className="h-6 w-6" />
         </span>
         <h1 className="mt-5 text-xl font-semibold sm:text-2xl">{error ?? "Result unavailable"}</h1>
@@ -337,8 +337,8 @@ export default function ResultPage() {
       </Link>
 
       {isNotSubmitted ? (
-        <div className="mt-6 rounded-2xl border border-border bg-card p-6 text-center shadow-sm sm:p-8">
-          <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-secondary">
+        <div className="mt-6 rounded-[5px] border border-border bg-card p-6 text-center shadow-sm sm:p-8">
+          <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-[5px] bg-secondary">
             <AlertTriangle className="h-6 w-6 text-warning" />
           </span>
           <p className="mt-4 text-sm text-muted-foreground">{result.courseTitle}</p>
@@ -349,7 +349,7 @@ export default function ResultPage() {
             and is not counted as a completed attempt.
           </p>
           <dl className="mx-auto mt-6 grid max-w-sm grid-cols-2 gap-3">
-            <div className="rounded-2xl bg-muted p-3">
+            <div className="rounded-[5px] bg-muted p-3">
               <dt className="text-xs text-muted-foreground">Started</dt>
               <dd className="mt-1 text-sm font-semibold">
                 {new Date(result.startedAt).toLocaleDateString("en-GB", {
@@ -359,7 +359,7 @@ export default function ResultPage() {
                 })}
               </dd>
             </div>
-            <div className="rounded-2xl bg-muted p-3">
+            <div className="rounded-[5px] bg-muted p-3">
               <dt className="text-xs text-muted-foreground">Answered</dt>
               <dd className="mt-1 text-sm font-semibold">
                 {result.answeredCount}/{result.totalQuestions}
@@ -391,7 +391,7 @@ export default function ResultPage() {
       ) : (
         <>
           {(isExpired || isTerminated) && (
-            <div className="mt-5 flex items-start gap-3 rounded-2xl bg-secondary p-4 text-sm">
+            <div className="mt-5 flex items-start gap-3 rounded-[5px] bg-secondary p-4 text-sm">
               <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
               <p>
                 {isExpired
@@ -406,7 +406,7 @@ export default function ResultPage() {
           <p className="mt-6 text-sm text-muted-foreground">{result.courseTitle}</p>
           <h1 className="mt-1 text-xl font-semibold sm:text-2xl">Your result</h1>
 
-          <Reveal className="dotted-edge mt-5 flex flex-col items-center rounded-2xl border border-border bg-card p-6 text-center shadow-md sm:p-8">
+          <Reveal className="dotted-edge mt-5 flex flex-col items-center rounded-[5px] border border-border bg-card p-6 text-center shadow-md sm:p-8">
             <Ring pct={pct} />
             <motion.p
               initial={{ opacity: 0, y: 10 }}
@@ -430,7 +430,7 @@ export default function ResultPage() {
                     initial={{ opacity: 0, y: 12 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 0.4 + index * 0.08 }}
-                    className="dotted-edge dotted-edge-sm rounded-2xl bg-muted p-3.5 shadow-2xs"
+                    className="dotted-edge dotted-edge-sm rounded-[5px] bg-muted p-3.5 shadow-2xs"
                   >
                     <stat.icon className={`mx-auto h-4 w-4 ${stat.tone}`} />
                     <p className="mt-1 font-serif text-xl font-semibold">{stat.value}</p>
@@ -511,7 +511,7 @@ export default function ResultPage() {
               </div>
 
               {filtered.length === 0 ? (
-                <div className="mt-4 rounded-2xl border-2 border-dashed border-border p-8 text-center">
+                <div className="mt-4 rounded-[5px] border-2 border-dashed border-border p-8 text-center">
                   <p className="text-sm font-semibold">
                     {filter === "incorrect"
                       ? "No incorrect answers — excellent work."
@@ -535,7 +535,7 @@ export default function ResultPage() {
                       return (
                         <li
                           key={question.id}
-                          className="dotted-edge rounded-2xl border border-border bg-card p-4 shadow-sm transition-shadow duration-200 hover:shadow-md sm:p-5"
+                          className="dotted-edge rounded-[5px] border border-border bg-card p-4 shadow-sm transition-shadow duration-200 hover:shadow-md sm:p-5"
                         >
                           <div className="flex items-start gap-3">
                             <span
@@ -620,7 +620,7 @@ export default function ResultPage() {
               )}
             </section>
           ) : (
-            <p className="mt-8 flex items-center gap-2 rounded-2xl bg-muted p-4 text-sm text-muted-foreground">
+            <p className="mt-8 flex items-center gap-2 rounded-[5px] bg-muted p-4 text-sm text-muted-foreground">
               <Flame className="h-4 w-4" />
               A detailed answer review is not available for this attempt. The score above is your
               recorded result.

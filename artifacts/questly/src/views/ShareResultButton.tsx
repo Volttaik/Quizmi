@@ -148,7 +148,7 @@ export default function ShareResultButton({
             role="dialog"
             aria-modal="true"
             aria-label="Share your result"
-            className="w-full max-w-md rounded-2xl border border-border bg-card p-5 shadow-lg"
+            className="w-full max-w-md rounded-[5px] border border-border bg-card p-5 shadow-lg"
             onClick={(event) => event.stopPropagation()}
           >
             <div className="flex items-start justify-between gap-3">
@@ -173,7 +173,7 @@ export default function ShareResultButton({
               <Button
                 onClick={() => void downloadCard()}
                 disabled={busy !== "idle"}
-                className="w-full rounded-xl"
+                className="w-full rounded-[5px]"
               >
                 {busy === "rendering" ? (
                   <Loader2 className="h-4 w-4 animate-spin" />
@@ -185,18 +185,18 @@ export default function ShareResultButton({
               <Button
                 variant="outline"
                 onClick={shareToWhatsApp}
-                className="w-full rounded-xl"
+                className="w-full rounded-[5px]"
               >
                 <MessageCircle className="h-4 w-4" />
                 Share on WhatsApp
               </Button>
-              <Button variant="outline" onClick={() => void copyText()} className="w-full rounded-xl">
+              <Button variant="outline" onClick={() => void copyText()} className="w-full rounded-[5px]">
                 <Copy className="h-4 w-4" />
                 Copy message and link
               </Button>
             </div>
 
-            <div className="mt-4 rounded-xl bg-muted/60 p-3">
+            <div className="mt-4 rounded-[5px] bg-muted/60 p-3">
               <p className="text-[10px] font-bold uppercase tracking-wide text-muted-foreground">
                 Message
               </p>

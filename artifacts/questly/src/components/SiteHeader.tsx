@@ -66,7 +66,7 @@ export default function SiteHeader() {
         <Link
           href={isSignedIn ? "/dashboard" : "/"}
           aria-label="QUIZMI home"
-          className="shrink-0 rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          className="shrink-0 rounded-[5px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
           <Logo />
         </Link>

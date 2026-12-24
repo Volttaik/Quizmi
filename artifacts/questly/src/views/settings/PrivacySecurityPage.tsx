@@ -16,7 +16,7 @@ export default function PrivacySecurityPage() {
           <h1 className="text-lg font-extrabold text-foreground">Privacy & Security</h1>
         </div>
 
-        <div className="bg-card rounded-2xl border border-border/40 shadow-sm overflow-hidden mb-4">
+        <div className="bg-card rounded-[5px] border border-border/40 shadow-sm overflow-hidden mb-4">
           <ActionRow
             icon={Lock}
             label="Change Password"
@@ -37,7 +37,7 @@ export default function PrivacySecurityPage() {
           />
         </div>
 
-        <div className="bg-card rounded-2xl border border-border/40 shadow-sm overflow-hidden mb-4">
+        <div className="bg-card rounded-[5px] border border-border/40 shadow-sm overflow-hidden mb-4">
           <div className="px-4 py-3.5">
             <p className="text-xs font-bold text-muted-foreground uppercase tracking-wider mb-1">Data</p>
           </div>
@@ -50,7 +50,7 @@ export default function PrivacySecurityPage() {
           />
         </div>
 
-        <div className="bg-primary/5 rounded-2xl border border-primary/10 p-4">
+        <div className="bg-primary/5 rounded-[5px] border border-primary/10 p-4">
           <p className="text-xs text-muted-foreground leading-relaxed">
             Your data is stored securely in our managed database. QUIZMI never shares your personal information with third parties.
           </p>
@@ -68,7 +68,7 @@ function ActionRow({ icon: Icon, label, description, onClick, danger }: {
       onClick={onClick}
       className="w-full flex items-center gap-3 px-4 py-3.5 hover:bg-muted/50 transition-colors border-b border-border/30 last:border-0 text-left"
     >
-      <div className={`w-8 h-8 rounded-xl flex items-center justify-center flex-shrink-0 ${danger ? "bg-red-500/10" : "bg-primary/10"}`}>
+      <div className={`w-8 h-8 rounded-[5px] flex items-center justify-center flex-shrink-0 ${danger ? "bg-red-500/10" : "bg-primary/10"}`}>
         <Icon className={`w-4 h-4 ${danger ? "text-red-500" : "text-primary"}`} />
       </div>
       <div className="flex-1 min-w-0">

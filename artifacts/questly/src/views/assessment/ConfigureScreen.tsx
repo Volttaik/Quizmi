@@ -301,7 +301,7 @@ export default function ConfigureScreen() {
       </Reveal>
 
       {locked && (
-        <div className="mt-5 rounded-2xl bg-secondary p-4">
+        <div className="mt-5 rounded-[5px] bg-secondary p-4">
           <p className="text-sm font-semibold">This course needs a verified purchase</p>
           <p className="mt-1 text-sm text-muted-foreground">
             Complete payment on the course page to unlock the assessment.
@@ -319,7 +319,7 @@ export default function ConfigureScreen() {
         <div className="min-w-0 space-y-5">
           {/* Chapter — practise one chapter or the whole course */}
           {hasChapters && (
-            <Reveal className="rounded-2xl border border-border bg-card p-5 shadow-sm sm:p-6">
+            <Reveal className="rounded-[5px] border border-border bg-card p-5 shadow-sm sm:p-6">
               <div className="flex items-center justify-between">
                 <div>
                   <h2 className="text-lg font-semibold">Chapter</h2>
@@ -335,7 +335,7 @@ export default function ConfigureScreen() {
                   type="button"
                   aria-pressed={chapterNumber === null}
                   onClick={() => selectChapter(null)}
-                  className={`rounded-2xl border-2 p-3.5 text-left transition-colors ${
+                  className={`rounded-[5px] border-2 p-3.5 text-left transition-colors ${
                     chapterNumber === null
                       ? "border-accent bg-secondary"
                       : "border-border hover:border-foreground/30"
@@ -359,7 +359,7 @@ export default function ConfigureScreen() {
                       type="button"
                       aria-pressed={selected}
                       onClick={() => selectChapter(chapter.number)}
-                      className={`rounded-2xl border-2 p-3.5 text-left transition-colors ${
+                      className={`rounded-[5px] border-2 p-3.5 text-left transition-colors ${
                         selected
                           ? "border-accent bg-secondary"
                           : "border-border hover:border-foreground/30"
@@ -385,7 +385,7 @@ export default function ConfigureScreen() {
           )}
 
           {/* Number of questions */}
-          <Reveal className="rounded-2xl border border-border bg-card p-5 shadow-sm sm:p-6">
+          <Reveal className="rounded-[5px] border border-border bg-card p-5 shadow-sm sm:p-6">
             <div className="flex items-center justify-between">
               <div>
                 <h2 className="text-lg font-semibold">Number of questions</h2>
@@ -467,7 +467,7 @@ export default function ConfigureScreen() {
           {/* Timer */}
           <Reveal
             delay={0.05}
-            className="rounded-2xl border border-border bg-card p-5 shadow-sm sm:p-6"
+            className="rounded-[5px] border border-border bg-card p-5 shadow-sm sm:p-6"
           >
             <div className="flex items-center justify-between">
               <h2 className="text-lg font-semibold">Timer</h2>
@@ -492,7 +492,7 @@ export default function ConfigureScreen() {
                           : null,
                       })
                     }
-                    className={`rounded-2xl border-2 p-3.5 text-left transition-colors ${
+                    className={`rounded-[5px] border-2 p-3.5 text-left transition-colors ${
                       selected
                         ? "border-accent bg-secondary"
                         : "border-border hover:border-foreground/30"
@@ -530,7 +530,7 @@ export default function ConfigureScreen() {
           {/* Result preference */}
           <Reveal
             delay={0.1}
-            className="rounded-2xl border border-border bg-card p-5 shadow-sm sm:p-6"
+            className="rounded-[5px] border border-border bg-card p-5 shadow-sm sm:p-6"
           >
             <h2 className="text-lg font-semibold">Results</h2>
             <div className="mt-4 grid gap-3 sm:grid-cols-2">
@@ -542,7 +542,7 @@ export default function ConfigureScreen() {
                     type="button"
                     aria-pressed={selected}
                     onClick={() => updatePreferences({ resultMode: option.value })}
-                    className={`rounded-2xl border-2 p-3.5 text-left transition-colors ${
+                    className={`rounded-[5px] border-2 p-3.5 text-left transition-colors ${
                       selected
                         ? "border-accent bg-secondary"
                         : "border-border hover:border-foreground/30"
@@ -616,7 +616,7 @@ export default function ConfigureScreen() {
           </p>
 
             {error && (
-            <p className="mt-5 rounded-2xl bg-destructive/20 px-3.5 py-2.5 text-xs" role="alert">
+            <p className="mt-5 rounded-[5px] bg-destructive/20 px-3.5 py-2.5 text-xs" role="alert">
               {error}
             </p>
           )}

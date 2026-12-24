@@ -91,7 +91,7 @@ export default function TermsPrivacyPage() {
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <div className="rounded-2xl border border-border/70 bg-card p-5">
+    <div className="rounded-[5px] border border-border/70 bg-card p-5">
       <h2 className="mb-3 text-sm font-extrabold text-foreground">{title}</h2>
       <div className="space-y-2">
         {Array.isArray(children) ? (

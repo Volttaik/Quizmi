@@ -268,7 +268,7 @@ export default function InstructionScreen() {
       <p className="mt-2 text-sm text-muted-foreground">{course.title}</p>
 
       {locked && (
-        <div className="mt-5 rounded-2xl bg-secondary p-4 text-sm">
+        <div className="mt-5 rounded-[5px] bg-secondary p-4 text-sm">
           <p className="flex items-center gap-2 font-semibold">
             <Lock className="h-4 w-4" />
             A verified purchase is required
@@ -292,7 +292,7 @@ export default function InstructionScreen() {
         ))}
       </ul>
 
-      <label className="mt-7 flex cursor-pointer items-start gap-3 rounded-2xl border border-border bg-card p-4 shadow-sm transition-colors hover:border-foreground/20">
+      <label className="mt-7 flex cursor-pointer items-start gap-3 rounded-[5px] border border-border bg-card p-4 shadow-sm transition-colors hover:border-foreground/20">
         <Checkbox
           checked={understood}
           onCheckedChange={(value) => setUnderstood(value === true)}
@@ -302,7 +302,7 @@ export default function InstructionScreen() {
       </label>
 
       {error && (
-        <p className="mt-4 rounded-2xl bg-destructive/10 px-4 py-3 text-sm text-destructive" role="alert">
+        <p className="mt-4 rounded-[5px] bg-destructive/10 px-4 py-3 text-sm text-destructive" role="alert">
           {error}
         </p>
       )}

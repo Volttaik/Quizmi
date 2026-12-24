@@ -35,7 +35,7 @@ import type { Analytics, HistoryItem } from "@/lib/types";
 // Charts are only needed once history exists, so keep recharts out of the initial bundle.
 const ScoreTrendChart = dynamic(() => import("@/components/ScoreTrendChart"), {
   ssr: false,
-  loading: () => <div className="skeleton h-48 rounded-xl" />,
+  loading: () => <div className="skeleton h-48 rounded-[5px]" />,
 });
 
 function AttemptIcon({ item }: { item: HistoryItem }) {
@@ -173,7 +173,7 @@ export default function HistoryPage() {
           </div>
         ) : items.length === 0 ? (
           <div className="dotted-edge-tl rounded-[var(--radius)] border border-border/80 bg-surface px-6 py-16 text-center">
-            <span className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-accent-soft text-accent-soft-foreground">
+            <span className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-[5px] bg-accent-soft text-accent-soft-foreground">
               <ClockArrowRotateLeft className="h-5 w-5" />
             </span>
             <p className="font-display text-lg font-semibold text-foreground">No attempts yet</p>
@@ -325,7 +325,7 @@ export default function HistoryPage() {
 
               {sessions.length === 0 ? (
                 <div className="mt-5 rounded-[var(--radius)] border border-border/80 bg-surface px-6 py-14 text-center">
-                  <span className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-accent-soft text-accent-soft-foreground">
+                  <span className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-[5px] bg-accent-soft text-accent-soft-foreground">
                     <ClockArrowRotateLeft className="h-5 w-5" />
                   </span>
                   <p className="font-display text-lg font-semibold text-foreground">

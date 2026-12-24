@@ -36,7 +36,7 @@ export default async function DemoLanding() {
       </p>
 
       {course && (
-        <div className="mt-10 rounded-xl border bg-card p-6 text-left shadow-sm">
+        <div className="mt-10 rounded-[5px] border bg-card p-6 text-left shadow-sm">
           <span className="inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-inset focus:ring-ring/40 border-transparent bg-primary text-primary-foreground ring-offset-background">
             Free demo
           </span>

@@ -149,7 +149,7 @@ export default function ProfilePage() {
                 type="button"
                 onClick={() => setTheme(option.value)}
                 aria-pressed={active}
-                className={`flex items-center justify-center gap-2 rounded-xl border px-3 py-2.5 text-xs font-semibold transition-colors ${
+                className={`flex items-center justify-center gap-2 rounded-[5px] border px-3 py-2.5 text-xs font-semibold transition-colors ${
                   active
                     ? "border-accent bg-accent-soft text-accent-soft-foreground"
                     : "border-border text-muted-foreground hover:text-foreground"
@@ -178,7 +178,7 @@ export default function ProfilePage() {
 
       <section className="mt-4 rounded-[1.5rem] border border-border/80 bg-surface p-5 sm:p-6">
         <div className="flex items-center gap-3">
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-warning-soft text-warning-soft-foreground">
+          <div className="flex h-9 w-9 items-center justify-center rounded-[5px] bg-warning-soft text-warning-soft-foreground">
             <Medal className="h-4 w-4" />
           </div>
           <div className="flex-1">
@@ -190,7 +190,7 @@ export default function ProfilePage() {
           </p>
         </div>
         <div className="mt-4 flex items-center gap-3">
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-accent-soft text-accent-soft-foreground">
+          <div className="flex h-9 w-9 items-center justify-center rounded-[5px] bg-accent-soft text-accent-soft-foreground">
             <TargetDart className="h-4 w-4" />
           </div>
           <div className="flex-1">
@@ -205,7 +205,7 @@ export default function ProfilePage() {
 
       <Button
         variant="outline"
-        className="mt-4 w-full rounded-xl border-danger/30 text-danger"
+        className="mt-4 w-full rounded-[5px] border-danger/30 text-danger"
         onClick={() => signOut({ redirectUrl: "/" })}
       >
         <ArrowRightFromSquare className="h-4 w-4" />
@@ -229,7 +229,7 @@ function Row({
       href={href}
       className="flex items-center gap-3 border-b border-border/60 px-4 py-3.5 transition-colors last:border-0 hover:bg-surface-secondary"
     >
-      <div className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-xl bg-accent-soft text-accent-soft-foreground">
+      <div className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-[5px] bg-accent-soft text-accent-soft-foreground">
         <Icon className="h-4 w-4" />
       </div>
       <span className="flex-1 text-sm font-semibold text-foreground">{label}</span>

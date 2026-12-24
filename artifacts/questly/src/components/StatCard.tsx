@@ -21,8 +21,8 @@ export default function StatCard({
         : "bg-accent-soft text-accent-soft-foreground";
 
   return (
-    <div className="soft-card soft-card-hover rounded-3xl p-5">
-      <div className={"mb-4 inline-flex h-10 w-10 items-center justify-center rounded-2xl " + toneClasses}>
+    <div className="soft-card soft-card-hover rounded-[5px] p-5">
+      <div className={"mb-4 inline-flex h-10 w-10 items-center justify-center rounded-[5px] " + toneClasses}>
         <Icon className="h-5 w-5" strokeWidth={2} />
       </div>
       <p className="text-2xl font-extrabold leading-none tracking-tight text-card-foreground">{value}</p>

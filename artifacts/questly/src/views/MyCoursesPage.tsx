@@ -25,20 +25,19 @@ function CourseRow({ course }: { course: CourseSummary }) {
     <Card className="group dotted-edge overflow-hidden rounded-[var(--radius)] border border-border/70 bg-surface p-0 shadow-[var(--shadow-sm)] transition-[box-shadow,transform,border-color] duration-200 hover:-translate-y-0.5 hover:border-border hover:shadow-[var(--shadow-md)]">
       <Link
         href={`/courses/${course.slug}`}
-        className="flex flex-col focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus/40 sm:flex-row"
+        className="flex flex-col focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus/40"
       >
-        <div className="relative h-40 w-full flex-shrink-0 overflow-hidden bg-surface-secondary sm:h-auto sm:w-52 lg:w-64">
+        <div className="relative w-full flex-shrink-0 overflow-hidden bg-surface-secondary">
           {course.coverImageUrl && coverOk ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img
               src={course.coverImageUrl}
               alt=""
               onError={() => setCoverOk(false)}
-              style={{ backgroundImage: "linear-gradient(135deg, #4c1d95, #7c3aed)" }}
-              className="h-full w-full object-contain transition-transform duration-500 group-hover:scale-[1.04]"
+              className="block h-auto w-full transition-transform duration-500 group-hover:scale-[1.03]"
             />
           ) : (
-            <div aria-hidden className="brand-gradient flex h-full min-h-40 w-full items-center justify-center">
+            <div aria-hidden className="brand-gradient flex aspect-[16/9] w-full items-center justify-center">
               <BookOpen className="h-9 w-9 text-white/70" />
             </div>
           )}

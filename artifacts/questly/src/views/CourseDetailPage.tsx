@@ -136,7 +136,7 @@ export default function CourseDetailPage() {
         <div className="skeleton mt-5 h-[22rem] rounded-[var(--radius)]" />
         <div className="mt-8 grid gap-8 lg:grid-cols-[1.4fr_0.6fr]">
           <div className="space-y-4">
-            <div className="skeleton h-8 w-2/3 rounded-xl" />
+            <div className="skeleton h-8 w-2/3 rounded-[5px]" />
             <div className="skeleton h-4 w-full rounded-lg" />
             <div className="skeleton h-4 w-5/6 rounded-lg" />
           </div>
@@ -149,7 +149,7 @@ export default function CourseDetailPage() {
   if (notFound || (!course && !error)) {
     return (
       <main className="mx-auto flex max-w-md flex-col items-center px-5 py-24 text-center">
-        <span className="mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-surface-secondary text-muted-foreground">
+        <span className="mb-5 flex h-14 w-14 items-center justify-center rounded-[5px] bg-surface-secondary text-muted-foreground">
           <CircleInfo className="h-6 w-6" />
         </span>
         <h1 className="text-display-md text-foreground">Course unavailable</h1>
@@ -166,7 +166,7 @@ export default function CourseDetailPage() {
   if (error && !course) {
     return (
       <main className="mx-auto flex max-w-md flex-col items-center px-5 py-24 text-center">
-        <span className="mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-danger-soft text-danger-soft-foreground">
+        <span className="mb-5 flex h-14 w-14 items-center justify-center rounded-[5px] bg-danger-soft text-danger-soft-foreground">
           <TriangleExclamation className="h-6 w-6" />
         </span>
         <h1 className="text-display-md text-foreground">Could not load this course</h1>
@@ -256,7 +256,7 @@ export default function CourseDetailPage() {
               <img
                 src={course.coverImageUrl}
                 alt={`${course.title} course banner`}
-                className="block aspect-[2/1] max-h-[26rem] w-full object-cover"
+                className="block h-auto w-full"
               />
             ) : (
               <div
@@ -479,7 +479,7 @@ export default function CourseDetailPage() {
                   <Button
                     fullWidth
                     size="lg"
-                    className="rounded-xl"
+                    className="rounded-[5px]"
                     isDisabled={buying || !isLoaded || course.questionCount === 0}
                     onPress={buyCourse}
                   >
@@ -495,13 +495,13 @@ export default function CourseDetailPage() {
                     href={`/courses/${course.slug}/configure`}
                     fullWidth
                     size="lg"
-                    className="rounded-xl"
+                    className="rounded-[5px]"
                   >
                     Start an assessment
                     <ArrowRight className="h-4 w-4" />
                   </ButtonLink>
                 ) : (
-                  <Button fullWidth size="lg" className="rounded-xl" isDisabled>
+                  <Button fullWidth size="lg" className="rounded-[5px]" isDisabled>
                     {actionLabel}
                   </Button>
                 )}
@@ -529,7 +529,7 @@ export default function CourseDetailPage() {
               </dl>
 
               {exhausted && !locked && (
-                <p className="mt-4 flex items-start gap-2 rounded-xl bg-warning-soft px-3 py-2.5 text-[11.5px] leading-relaxed text-warning-soft-foreground">
+                <p className="mt-4 flex items-start gap-2 rounded-[5px] bg-warning-soft px-3 py-2.5 text-[11.5px] leading-relaxed text-warning-soft-foreground">
                   <Lock className="mt-0.5 h-3.5 w-3.5 flex-shrink-0" />
                   This course allows {course.maxAttempts} attempt
                   {course.maxAttempts === 1 ? "" : "s"}.
@@ -561,7 +561,7 @@ export default function CourseDetailPage() {
             )}
 
             {!locked && course.questionCount === 0 && (
-              <p className="mt-4 rounded-xl bg-surface-secondary px-4 py-3 text-[11.5px] leading-relaxed text-muted-foreground">
+              <p className="mt-4 rounded-[5px] bg-surface-secondary px-4 py-3 text-[11.5px] leading-relaxed text-muted-foreground">
                 Question sets for this course are still being prepared. Check back soon.
               </p>
             )}

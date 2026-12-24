@@ -63,7 +63,7 @@
   --ring: 262 83% 58%;
 
   /* Content surfaces use 5px; buttons/controls use a full pill. */
-  --radius: 1rem;
+  --radius: 0.3125rem;
 
   --sidebar-background: 258 40% 98%;
   --sidebar-foreground: 258 40% 12%;
@@ -187,14 +187,14 @@
 
   /* Lumio's flattened radius scale: one 5px surface radius and one pill. */
   --radius-none: 0px;
-  --radius-xs: 6px;
-  --radius-sm: 10px;
-  --radius-md: 12px;
-  --radius-lg: 16px;
-  --radius-xl: 20px;
-  --radius-2xl: 24px;
-  --radius-3xl: 28px;
-  --radius-4xl: 32px;
+  --radius-xs: 5px;
+  --radius-sm: 5px;
+  --radius-md: 5px;
+  --radius-lg: 5px;
+  --radius-xl: 5px;
+  --radius-2xl: 5px;
+  --radius-3xl: 5px;
+  --radius-4xl: 5px;
   --radius-pill: 50px;
 
   --shadow-2xs: var(--shadow-2xs);
@@ -591,7 +591,7 @@
 }
 .skeleton {
   background: hsl(var(--muted));
-  border-radius: 1rem;
+  border-radius: 5px;
   position: relative;
   overflow: hidden;
 }
@@ -686,7 +686,7 @@ a,
 .soft-card {
   background-color: hsl(var(--card));
   color: hsl(var(--card-foreground));
-  border-radius: 1.5rem;
+  border-radius: 5px;
   box-shadow: var(--shadow-card);
 }
 .soft-card-hover {
@@ -705,21 +705,20 @@ a,
 /* Illustrations ship on white: multiply melts the white into whatever soft
    surface they sit on. In dark mode they sit on their own light tile. */
 .illustration {
-  mix-blend-mode: multiply;
+  display: block;
+  width: 100%;
+  height: auto;
   user-select: none;
   -webkit-user-drag: none;
 }
 .illus-tile {
-  border-radius: 1.5rem;
+  border-radius: 5px;
   background:
     radial-gradient(80% 70% at 50% 40%, hsl(262 80% 96%), transparent 75%),
     hsl(0 0% 100%);
   padding: 1rem;
 }
-.dark .illustration {
-  mix-blend-mode: normal;
-  border-radius: 1.75rem;
-}
+
 .dark .illus-tile {
   background: hsl(262 60% 96%);
 }
@@ -769,4 +768,27 @@ a,
 }
 .animate-slide-in {
   animation: slide-in-right 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* ─── Fresh hero canvas (no orbs) ─────────────────────────────────────────
+   A clean lilac wash with a faint grid that fades out toward the content. */
+.hero-stage {
+  background:
+    linear-gradient(180deg, hsl(262 80% 97%) 0%, hsl(var(--background)) 78%);
+  position: relative;
+}
+.hero-stage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(hsl(262 60% 50% / 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, hsl(262 60% 50% / 0.07) 1px, transparent 1px);
+  background-size: 44px 44px;
+  -webkit-mask-image: radial-gradient(70% 70% at 50% 20%, #000 30%, transparent 75%);
+  mask-image: radial-gradient(70% 70% at 50% 20%, #000 30%, transparent 75%);
+}
+.dark .hero-stage {
+  background: linear-gradient(180deg, hsl(262 40% 12%) 0%, hsl(var(--background)) 78%);
 }

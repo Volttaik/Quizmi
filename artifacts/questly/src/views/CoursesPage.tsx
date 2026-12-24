@@ -108,7 +108,7 @@ export default function CoursesPage() {
       </p>
 
       {paymentNotice && (
-        <div className="mt-6 flex items-start gap-3 rounded-2xl bg-destructive/10 p-4 text-sm text-destructive">
+        <div className="mt-6 flex items-start gap-3 rounded-[5px] bg-destructive/10 p-4 text-sm text-destructive">
           <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
           <p>
             <span className="font-semibold">Payment not confirmed.</span> {paymentNotice}
@@ -171,7 +171,7 @@ export default function CoursesPage() {
       )}
 
       {error ? (
-        <div className="mt-8 rounded-2xl border border-destructive/30 bg-destructive/10 px-6 py-14 text-center">
+        <div className="mt-8 rounded-[5px] border border-destructive/30 bg-destructive/10 px-6 py-14 text-center">
           <p className="text-sm font-semibold text-destructive">{error}</p>
           <Button
             variant="outline"
@@ -189,7 +189,7 @@ export default function CoursesPage() {
           ))}
         </div>
       ) : courses.length === 0 ? (
-        <Reveal className="mt-8 rounded-2xl border-2 border-dashed border-border p-8 text-center sm:p-10">
+        <Reveal className="mt-8 rounded-[5px] border-2 border-dashed border-border p-8 text-center sm:p-10">
           <h2 className="text-xl font-semibold">
             {isFiltering ? "Nothing matches that search" : "No courses published yet"}
           </h2>

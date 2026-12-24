@@ -54,9 +54,9 @@ export default function HelpSupportPage() {
 
         <a
           href="mailto:support@quizmi.space"
-          className="flex items-center gap-3 rounded-2xl border border-border/70 bg-card p-4 transition-colors hover:border-primary/30"
+          className="flex items-center gap-3 rounded-[5px] border border-border/70 bg-card p-4 transition-colors hover:border-primary/30"
         >
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10 text-primary">
+          <div className="flex h-10 w-10 items-center justify-center rounded-[5px] bg-primary/10 text-primary">
             <Mail className="h-5 w-5" />
           </div>
           <div className="flex-1">
@@ -69,7 +69,7 @@ export default function HelpSupportPage() {
           Frequently asked questions
         </h2>
 
-        <div className="overflow-hidden rounded-2xl border border-border/70 bg-card">
+        <div className="overflow-hidden rounded-[5px] border border-border/70 bg-card">
           {faqs.map((faq, index) => (
             <div key={faq.q} className="border-b border-border/60 last:border-0">
               <button
