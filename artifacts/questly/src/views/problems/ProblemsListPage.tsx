@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
-import { ArrowLeft, ChevronRight, FileText, Lock, Scale } from "lucide-react";
+import { ArrowLeft, Check, ChevronRight, FileDown, FileText, Lock, Scale, X } from "lucide-react";
 
 import ButtonLink from "@/components/ui/ButtonLink";
 import { Reveal, Stagger, StaggerItem } from "@/components/Motion";
@@ -23,11 +23,16 @@ function scoreTone(pct: number) {
   return "bg-destructive/10 text-destructive";
 }
 
+const MAX_PAPER = 4;
+
 export default function ProblemsListPage() {
   const params = useParams() as { slug?: string };
   const slug = params?.slug ?? "";
   const [data, setData] = useState<Payload | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [selected, setSelected] = useState<number[]>([]);
+  const toggle = (id: number) =>
+    setSelected((cur) => (cur.includes(id) ? cur.filter((x) => x !== id) : cur.length >= MAX_PAPER ? cur : [...cur, id]));
 
   useEffect(() => {
     let active = true;
@@ -124,7 +129,14 @@ export default function ProblemsListPage() {
         </Reveal>
       )}
 
-      <Stagger className="mt-6 space-y-5">
+      {course.hasAccess && (
+        <p className="mt-5 flex items-center gap-2 text-sm text-muted-foreground">
+          <FileDown className="h-4 w-4 shrink-0" />
+          Tick up to {MAX_PAPER} questions to download them as a timed exam paper (PDF) you can write on paper.
+        </p>
+      )}
+
+      <Stagger className="mt-4 space-y-5">
         {chapters.map((chapter) => (
           <StaggerItem key={chapter.number} className="soft-card overflow-hidden">
             <div className="border-b border-border/60 px-5 py-4 sm:px-6">
@@ -156,18 +168,34 @@ export default function ProblemsListPage() {
                     )}
                   </>
                 );
+                const isSelected = selected.includes(problem.id);
                 return (
-                  <li key={problem.id}>
+                  <li key={problem.id} className="flex items-stretch">
+                    {course.hasAccess && (
+                      <button
+                        type="button"
+                        onClick={() => toggle(problem.id)}
+                        disabled={!isSelected && selected.length >= MAX_PAPER}
+                        aria-label={(isSelected ? "Remove " : "Add ") + problem.title + " to exam paper"}
+                        className="flex shrink-0 items-center pl-5 pr-1 disabled:opacity-40 sm:pl-6"
+                      >
+                        <span className={cn("flex h-5 w-5 items-center justify-center rounded-[4px] border-2 transition-colors", isSelected ? "border-primary bg-primary text-primary-foreground" : "border-border")}>
+                          {isSelected && <Check className="h-3 w-3" />}
+                        </span>
+                      </button>
+                    )}
+                    <div className="min-w-0 flex-1">
                     {course.hasAccess ? (
                       <Link
                         href={"/courses/" + course.slug + "/problems/" + problem.id}
-                        className="group flex items-center gap-3 px-5 py-3.5 transition-colors hover:bg-accent-soft/50 sm:px-6"
+                        className="group flex items-center gap-3 py-3.5 pl-3 pr-5 transition-colors hover:bg-accent-soft/50 sm:pr-6"
                       >
                         {inner}
                       </Link>
                     ) : (
                       <div className="flex items-center gap-3 px-5 py-3.5 opacity-70 sm:px-6">{inner}</div>
                     )}
+                    </div>
                   </li>
                 );
               })}
@@ -175,6 +203,23 @@ export default function ProblemsListPage() {
           </StaggerItem>
         ))}
       </Stagger>
+
+      {selected.length > 0 && (
+        <div className="fixed inset-x-0 bottom-[calc(var(--bottom-nav-h)+var(--safe-bottom)+0.75rem)] z-40 px-4 md:bottom-6">
+          <div className="soft-card mx-auto flex max-w-xl items-center gap-3 p-3 pl-4 shadow-[var(--shadow-md)]">
+            <span className="min-w-0 flex-1 text-sm font-semibold">
+              {selected.length} of {MAX_PAPER} selected
+            </span>
+            <button type="button" onClick={() => setSelected([])} className="rounded-full p-2 text-muted-foreground hover:text-foreground" aria-label="Clear selection">
+              <X className="h-4 w-4" />
+            </button>
+            <ButtonLink href={"/paper/" + course.slug + "?ids=" + selected.join(",")} className="shrink-0">
+              <FileDown className="h-4 w-4" />
+              Exam paper PDF
+            </ButtonLink>
+          </div>
+        </div>
+      )}
     </main>
   );
 }

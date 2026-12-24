@@ -9,6 +9,7 @@ import { ArrowLeft, Check, ChevronDown, CircleDot, Loader2, RotateCcw, Send, X }
 import { Button } from "@/components/ui/button";
 import ButtonLink from "@/components/ui/ButtonLink";
 import { Reveal, ease, spring } from "@/components/Motion";
+import AnswerEditor from "@/components/AnswerEditor";
 import { cn } from "@/lib/utils";
 
 type Problem = {
@@ -24,7 +25,7 @@ type PastAttempt = { id: number; score: number; totalMarks: number; percentage: 
 type LoadPayload = { problem: Problem; course: { slug: string; title: string; code: string | null }; attempts: PastAttempt[] };
 type GradedPoint = { point: string; authorities: string[]; marks: number; awarded: number };
 type GradedSection = { key: string; label: string; marks: number; awarded: number; feedback: string; points: GradedPoint[] };
-type GradeResult = { score: number; total: number; percentage: number; summary: string; sections: GradedSection[]; gradedBy: "ai" | "keyword" };
+type GradeResult = { score: number; total: number; percentage: number; summary: string; sections: GradedSection[]; gradedBy: string };
 type Scheme = { sections: { key: string; label: string; marks: number; points: { point: string; marks: number; authorities?: string[] }[] }[] };
 type GradeResponse = { result: GradeResult; modelAnswer: string; scheme: Scheme };
 
@@ -281,7 +282,7 @@ export default function ProblemPage() {
   const { problem, course, attempts } = data;
 
   return (
-    <main className="mx-auto max-w-3xl overflow-x-clip px-4 py-8 sm:px-6 sm:py-10">
+    <main className="mx-auto max-w-4xl overflow-x-clip px-4 py-8 sm:px-6 sm:py-10">
       <Link
         href={"/courses/" + course.slug + "/problems"}
         className="inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
@@ -307,26 +308,25 @@ export default function ProblemPage() {
           Your answer
         </label>
         <p className="mt-1 text-xs text-muted-foreground">
-          Identify the issues, state the law with authorities, apply it to the facts and conclude. Your
-          draft is saved on this device as you type.
+          Write as much as you need. Identify the issues, state the law with authorities, apply it to the facts and conclude. Your draft is saved on this device as you type.
         </p>
-        <textarea
-          id="problem-answer"
-          value={answer}
-          onChange={(event) => setAnswer(event.target.value)}
-          disabled={submitting}
-          rows={14}
-          placeholder="Issue: … Rule: … Application: … Conclusion: …"
-          className="mt-3 w-full resize-y rounded-[5px] border border-input bg-background/60 px-4 py-3 text-[15px] leading-relaxed outline-none transition-shadow focus:border-accent focus:shadow-[0_0_0_4px_hsl(var(--accent)/0.12)] disabled:opacity-70"
-        />
-        <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
-          <span className={cn("text-xs font-semibold", wordCount < MIN_WORDS ? "text-muted-foreground" : "text-success")}>
-            {wordCount} words{wordCount < MIN_WORDS ? " · at least " + MIN_WORDS + " to submit" : ""}
-          </span>
-          <Button onClick={submit} disabled={submitting || wordCount < MIN_WORDS}>
-            {submitting ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
-            {submitting ? "Marking your answer…" : graded ? "Submit again" : "Submit for marking"}
-          </Button>
+        <div className="mt-3">
+          <AnswerEditor
+            value={answer}
+            onChange={setAnswer}
+            disabled={submitting}
+            footer={
+            <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
+              <span className={cn("text-xs font-semibold", wordCount < MIN_WORDS ? "text-muted-foreground" : "text-success")}>
+                {wordCount.toLocaleString()} words · {answer.length.toLocaleString()} characters{wordCount < MIN_WORDS ? " · at least " + MIN_WORDS + " to submit" : ""}
+              </span>
+              <Button onClick={submit} disabled={submitting || wordCount < MIN_WORDS}>
+                {submitting ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
+                {submitting ? "Marking your answer…" : graded ? "Submit again" : "Submit for marking"}
+              </Button>
+            </div>
+            }
+          />
         </div>
         {submitError && (
           <p role="alert" className="mt-3 rounded-[5px] bg-destructive/10 px-3 py-2 text-sm text-destructive">
@@ -352,9 +352,7 @@ export default function ProblemPage() {
                   <p className="eyebrow">Your mark</p>
                   <p className="mt-1 text-[15px] leading-relaxed">{graded.result.summary}</p>
                   <p className="mt-2 text-xs text-muted-foreground">
-                    {graded.result.gradedBy === "ai"
-                      ? "Marked by AI against the official marking scheme."
-                      : "Marked by matching your answer to each point of the marking scheme."}
+                    Marked instantly by comparing the ideas in your answer with each point of the marking scheme.
                   </p>
                   <Button
                     variant="outline"

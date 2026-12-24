@@ -6,7 +6,7 @@ import { gradeProblemAnswer } from "@/lib/problem-grading";
 import { courseById, hasCourseAccess } from "@/lib/problems";
 
 const MIN_WORDS = 30;
-const MAX_CHARS = 20000;
+const MAX_CHARS = 60000;
 
 export async function POST(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   const auth = await requireSessionUser("Sign in to submit your answer");
@@ -19,7 +19,7 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
   const answer = typeof body?.answer === "string" ? body.answer.trim() : "";
   const wordCount = answer.split(/\s+/).filter(Boolean).length;
   if (wordCount < MIN_WORDS) return apiError("Write at least " + MIN_WORDS + " words before submitting.", 400);
-  if (answer.length > MAX_CHARS) return apiError("Your answer is too long. Keep it under 20,000 characters.", 400);
+  if (answer.length > MAX_CHARS) return apiError("Your answer is too long. Keep it under 60,000 characters.", 400);
 
   try {
     const problem = await db.query.problemQuestionsTable.findFirst({ where: eq(problemQuestionsTable.id, problemId) });
@@ -30,11 +30,7 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
       return apiError("Unlock this course to practise its problem questions", 403);
     }
 
-    const result = await gradeProblemAnswer(
-      problem.markingScheme,
-      { scenario: problem.scenario, question: problem.question },
-      answer
-    );
+    const result = gradeProblemAnswer(problem.markingScheme, answer);
 
     const [saved] = await db
       .insert(problemAnswersTable)

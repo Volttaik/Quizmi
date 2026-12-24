@@ -23,7 +23,7 @@ import {
 } from "@gravity-ui/icons";
 import ButtonLink from "@/components/ui/ButtonLink";
 import ShareCourseButton from "@/components/ShareCourseButton";
-import ProblemQuestionsEntry from "@/components/ProblemQuestionsEntry";
+import StudyModes from "@/components/StudyModes";
 import { formatDate, formatPrice } from "@/lib/format";
 import type { CourseDetail } from "@/lib/types";
 
@@ -317,6 +317,8 @@ export default function CourseDetailPage() {
           </div>
         </section>
 
+        <StudyModes slug={course.slug} questionCount={course.questionCount} quizHref={`/courses/${course.slug}/configure`} />
+
         <div className="mt-8 grid items-start gap-8 lg:grid-cols-[1.45fr_0.55fr] lg:gap-12">
           {/* ── Main column ─────────────────────────────────────────────────── */}
           <div>
@@ -375,8 +377,6 @@ export default function CourseDetailPage() {
                 </ul>
               </section>
             )}
-
-            <ProblemQuestionsEntry slug={course.slug} />
 
             <section className="mt-10">
               <h2 className="font-display text-[1.35rem] font-semibold text-foreground">
