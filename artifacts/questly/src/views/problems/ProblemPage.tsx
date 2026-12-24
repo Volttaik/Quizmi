@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
@@ -135,7 +135,7 @@ function SectionCard({ section, index }: { section: GradedSection; index: number
   );
 }
 
-function Collapsible({ title, children }: { title: string; children: React.ReactNode }) {
+function Collapsible({ title, children }: { title: string; children: ReactNode }) {
   const [open, setOpen] = useState(false);
   return (
     <div className="soft-card overflow-hidden">

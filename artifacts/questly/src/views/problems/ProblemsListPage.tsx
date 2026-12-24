@@ -93,7 +93,7 @@ export default function ProblemsListPage() {
             <h1 className="mt-1 text-2xl font-semibold sm:text-3xl">{course.title}</h1>
             <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted-foreground">
               Read each scenario and write a full answer. Every answer is marked out of 20 against the
-              examiner's marking scheme: the issues (3), the law and authorities (7), application to the
+              examiner&apos;s marking scheme: the issues (3), the law and authorities (7), application to the
               facts (7), your conclusion (2) and structure (1).
             </p>
             <div className="mt-4 flex flex-wrap gap-2">

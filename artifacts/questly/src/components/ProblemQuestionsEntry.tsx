@@ -35,7 +35,7 @@ export default function ProblemQuestionsEntry({ slug }: { slug: string }) {
         <div className="min-w-0">
           <h2 className="font-sans text-base font-bold tracking-tight">Problem questions</h2>
           <p className="mt-0.5 text-sm text-muted-foreground">
-            {total} scenario questions, each marked out of 20 against the examiner's marking scheme.
+            {total} scenario questions, each marked out of 20 against the examiner&apos;s marking scheme.
           </p>
         </div>
       </div>
