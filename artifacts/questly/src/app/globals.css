@@ -39,8 +39,8 @@
   --muted-foreground: 258 12% 42%;
   --popover: 0 0% 100%;
   --popover-foreground: 258 40% 12%;
-  --border: 258 24% 89%;
-  --input: 258 24% 86%;
+  --border: 258 22% 80%;
+  --input: 258 22% 76%;
   --card: 0 0% 100%;
   --card-foreground: 258 40% 12%;
 
@@ -88,11 +88,11 @@
      question text only via the generated `font-question` utility. */
   --font-question: "Carlito", "Calibri", ui-sans-serif, system-ui, sans-serif;
 
-  --shadow-sm: 0 1px 2px hsl(258 45% 12% / 0.04), 0 1px 3px hsl(258 45% 12% / 0.04);
-  --shadow: 0 2px 4px -1px hsl(258 45% 12% / 0.04), 0 6px 16px -4px hsl(262 50% 25% / 0.08);
-  --shadow-md: 0 0 0 1px hsl(258 40% 20% / 0.03), 0 4px 10px -2px hsl(258 50% 20% / 0.05), 0 14px 32px -10px hsl(262 60% 30% / 0.14);
-  --shadow-lg: 0 0 0 1px hsl(258 40% 20% / 0.03), 0 10px 24px -6px hsl(258 50% 20% / 0.08), 0 28px 56px -18px hsl(262 70% 35% / 0.24);
-  --shadow-xl: 0 0 0 1px hsl(258 40% 20% / 0.03), 0 18px 36px -10px hsl(258 50% 20% / 0.1), 0 40px 80px -24px hsl(262 70% 35% / 0.32);
+  --shadow-sm: 0 0 0 1px hsl(258 40% 20% / 0.1), 2px 2px 0 0 hsl(258 45% 12% / 0.12);
+  --shadow: 0 0 0 1px hsl(258 40% 20% / 0.12), 3px 3px 0 0 hsl(258 45% 12% / 0.12), 0 8px 18px -6px hsl(262 50% 25% / 0.18);
+  --shadow-md: 0 0 0 1px hsl(258 40% 20% / 0.14), 4px 4px 0 0 hsl(258 45% 12% / 0.13), 0 14px 30px -10px hsl(262 60% 30% / 0.24);
+  --shadow-lg: 0 0 0 1px hsl(258 40% 20% / 0.15), 5px 5px 0 0 hsl(258 45% 12% / 0.14), 0 26px 50px -18px hsl(262 70% 35% / 0.32);
+  --shadow-xl: 0 0 0 1px hsl(258 40% 20% / 0.16), 6px 6px 0 0 hsl(258 45% 12% / 0.15), 0 40px 80px -24px hsl(262 70% 35% / 0.4);
 
 
 }
@@ -106,8 +106,8 @@
   --muted-foreground: 258 14% 72%;
   --popover: 260 28% 11%;
   --popover-foreground: 258 30% 96%;
-  --border: 260 18% 22%;
-  --input: 260 18% 26%;
+  --border: 260 18% 32%;
+  --input: 260 18% 36%;
   --card: 260 26% 11%;
   --card-foreground: 258 30% 96%;
 
@@ -137,11 +137,11 @@
   --sidebar-border: 260 18% 22%;
   --sidebar-ring: 263 85% 74%;
 
-  --shadow-sm: 0 1px 2px hsl(0 0% 0% / 0.4);
-  --shadow: 0 2px 8px hsl(0 0% 0% / 0.4);
-  --shadow-md: 0 6px 20px -6px hsl(0 0% 0% / 0.55);
-  --shadow-lg: 0 18px 40px -16px hsl(0 0% 0% / 0.65);
-  --shadow-xl: 0 30px 60px -24px hsl(0 0% 0% / 0.75);
+  --shadow-sm: 0 0 0 1px hsl(0 0% 100% / 0.08), 2px 2px 0 0 hsl(0 0% 0% / 0.55);
+  --shadow: 0 0 0 1px hsl(0 0% 100% / 0.09), 3px 3px 0 0 hsl(0 0% 0% / 0.55), 0 8px 18px -6px hsl(0 0% 0% / 0.5);
+  --shadow-md: 0 0 0 1px hsl(0 0% 100% / 0.1), 4px 4px 0 0 hsl(0 0% 0% / 0.6), 0 14px 30px -10px hsl(0 0% 0% / 0.6);
+  --shadow-lg: 0 0 0 1px hsl(0 0% 100% / 0.1), 5px 5px 0 0 hsl(0 0% 0% / 0.6), 0 26px 50px -18px hsl(0 0% 0% / 0.7);
+  --shadow-xl: 0 0 0 1px hsl(0 0% 100% / 0.11), 6px 6px 0 0 hsl(0 0% 0% / 0.65), 0 40px 80px -24px hsl(0 0% 0% / 0.8);
 
 
 }

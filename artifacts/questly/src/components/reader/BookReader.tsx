@@ -3,12 +3,12 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { motion, type PanInfo } from "framer-motion";
-import { ArrowLeft, ChevronLeft, ChevronRight, ExternalLink } from "lucide-react";
+import { ArrowLeft, ChevronLeft, ChevronRight, Download, ExternalLink, Lock } from "lucide-react";
 
 import BookPage from "./BookPage";
 import { usePdfBook } from "./usePdfBook";
 
-type Meta = { id: number; title: string; author: string; sourceName: string; sourceUrl: string; course: { slug: string; title: string } };
+type Meta = { id: number; title: string; author: string; sourceName: string; sourceUrl: string; hasAccess: boolean; signedIn: boolean; course: { slug: string; title: string } };
 type Flip = { dir: 1 | -1; from: number; to: number };
 
 function useViewport() {
@@ -125,6 +125,14 @@ export default function BookReader({ id }: { id: string }) {
           <h1 className="truncate font-display text-[15px] font-semibold sm:text-base">{meta?.title ?? "Opening book…"}</h1>
           {meta && <p className="truncate text-[11.5px] text-[#d9c7a3]/80">{meta.author ? meta.author + " · " : ""}{meta.course.title}</p>}
         </div>
+        {meta?.hasAccess && (
+          <a
+            href={"/api/textbooks/" + encodeURIComponent(id) + "/pdf?download=1"}
+            className="inline-flex shrink-0 items-center gap-1.5 border-2 border-[#f3e7cf]/60 bg-[#f3e7cf] px-3 py-1.5 text-[12.5px] font-bold text-[#2a1d15] shadow-[3px_3px_0_0_rgba(0,0,0,0.45)] hover:bg-white"
+          >
+            <Download className="h-4 w-4" /> <span className="hidden sm:inline">Download PDF</span><span className="sm:hidden">PDF</span>
+          </a>
+        )}
         {meta?.sourceUrl && (
           <a href={meta.sourceUrl} target="_blank" rel="noreferrer" className="hidden items-center gap-1 text-[11.5px] text-[#d9c7a3]/80 hover:text-white sm:inline-flex">
             Source: {meta.sourceName} <ExternalLink className="h-3 w-3" />
@@ -133,7 +141,13 @@ export default function BookReader({ id }: { id: string }) {
       </header>
 
       <main className="relative flex flex-1 items-center justify-center px-3">
-        {error ? (
+        {meta && !meta.hasAccess ? (
+          <div className="flex max-w-sm flex-col items-center gap-4 border-2 border-[#f3e7cf]/30 bg-black/30 p-6 text-center shadow-[6px_6px_0_0_rgba(0,0,0,0.4)]">
+            <Lock className="h-8 w-8" />
+            <p className="text-sm text-[#e9d9b8]">{meta.signedIn ? "This book comes with the course. Unlock the course to preview and download it." : "Sign in and unlock this course to preview and download this book."}</p>
+            <Link href={"/courses/" + meta.course.slug} className="border-2 border-[#f3e7cf] bg-[#f3e7cf] px-4 py-2 text-sm font-bold text-[#2a1d15] shadow-[3px_3px_0_0_rgba(0,0,0,0.45)]">Unlock course</Link>
+          </div>
+        ) : error ? (
           <p className="max-w-sm text-center text-sm text-[#e9d9b8]">{error}</p>
         ) : !N || !pageH ? (
           <div className="flex flex-col items-center gap-3 text-[#e9d9b8]">
