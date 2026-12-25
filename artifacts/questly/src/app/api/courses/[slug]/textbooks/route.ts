@@ -17,6 +17,7 @@ export async function GET(_req: NextRequest, { params }: { params: Promise<{ slu
         description: textbooksTable.description,
         sourceName: textbooksTable.sourceName,
         sourceUrl: textbooksTable.sourceUrl,
+        coverImageUrl: textbooksTable.coverImageUrl,
       })
       .from(textbooksTable)
       .where(eq(textbooksTable.courseId, course.id))

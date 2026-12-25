@@ -9,7 +9,7 @@ import BookCoverArt from "@/components/reader/BookCoverArt";
 import ButtonLink from "@/components/ui/ButtonLink";
 import { Reveal, Stagger, StaggerItem } from "@/components/Motion";
 
-type Book = { id: number; title: string; author: string; description: string; sourceName: string; sourceUrl: string };
+type Book = { id: number; title: string; author: string; description: string; sourceName: string; sourceUrl: string; coverImageUrl: string | null };
 type Payload = { course: { slug: string; title: string; code: string | null }; total: number; books: Book[] };
 
 const COVERS = [
@@ -91,7 +91,7 @@ function BookCover({ book, colors }: { book: Book; colors: string[] }) {
         className="group relative block aspect-[3/4] overflow-hidden rounded-r-[8px] rounded-l-[3px] ring-1 ring-black/15 shadow-[0_2px_4px_rgba(0,0,0,0.18),0_14px_28px_-10px_rgba(0,0,0,0.6)] transition-transform duration-300 hover:-translate-y-1 hover:rotate-[-1deg]"
         style={{ background: "linear-gradient(135deg, " + colors[0] + ", " + colors[1] + ")" }}
       >
-        <BookCoverArt id={book.id} title={book.title} author={book.author} colors={colors} />
+        <BookCoverArt id={book.id} title={book.title} author={book.author} colors={colors} coverUrl={book.coverImageUrl} />
         <span className="absolute inset-0 bg-gradient-to-tr from-transparent via-white/0 to-white/10 opacity-0 transition-opacity group-hover:opacity-100" />
       </Link>
       {book.description && <p className="line-clamp-2 text-[12.5px] leading-snug text-muted-foreground">{book.description}</p>}

@@ -330,6 +330,7 @@ export const textbooksTable = sqliteTable(
     pdfUrl: text("pdf_url").notNull(),
     sourceName: text("source_name").notNull().default(""),
     sourceUrl: text("source_url").notNull().default(""),
+    coverImageUrl: text("cover_image_url"),
     orderIndex: integer("order_index").notNull().default(0),
     createdAt: text("created_at").notNull().default(createdAt),
   },

@@ -32,14 +32,14 @@ function coverFor(id: number): Promise<string | null> {
  * The book's real cover — its first page — once it scrolls into view, with a
  * banner carrying the title and author. Falls back to a cloth cover.
  */
-export default function BookCoverArt({ id, title, author, colors }: { id: number; title: string; author: string; colors: string[] }) {
+export default function BookCoverArt({ id, title, author, colors, coverUrl }: { id: number; title: string; author: string; colors: string[]; coverUrl?: string | null }) {
   const ref = useRef<HTMLDivElement>(null);
-  const [src, setSrc] = useState<string | null>(null);
+  const [src, setSrc] = useState<string | null>(coverUrl ?? null);
   const [failed, setFailed] = useState(false);
 
   useEffect(() => {
     const el = ref.current;
-    if (!el) return;
+    if (!el || coverUrl) return;
     let alive = true;
     const io = new IntersectionObserver((entries) => {
       if (!entries.some((e) => e.isIntersecting)) return;
@@ -55,7 +55,7 @@ export default function BookCoverArt({ id, title, author, colors }: { id: number
       alive = false;
       io.disconnect();
     };
-  }, [id]);
+  }, [id, coverUrl]);
 
   return (
     <div ref={ref} className="absolute inset-0" style={{ background: "linear-gradient(135deg, " + colors[0] + ", " + colors[1] + ")" }}>
