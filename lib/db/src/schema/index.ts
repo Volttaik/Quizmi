@@ -308,3 +308,32 @@ export const problemAnswersTable = sqliteTable(
 );
 
 export type ProblemAnswer = typeof problemAnswersTable.$inferSelect;
+
+/* ────────────────────────────────────────────────────────────────────────────
+ * Digital textbooks
+ *
+ * Openly published books (e.g. NOUN eCourseware, statutes) attached to a
+ * course and read in the in-app book reader. The PDF is streamed through
+ * /api/textbooks/[id]/pdf so the browser can render it without CORS issues.
+ * ──────────────────────────────────────────────────────────────────────────── */
+
+export const textbooksTable = sqliteTable(
+  "textbooks",
+  {
+    id: integer("id").primaryKey({ autoIncrement: true }),
+    courseId: integer("course_id")
+      .notNull()
+      .references(() => coursesTable.id, { onDelete: "cascade" }),
+    title: text("title").notNull(),
+    author: text("author").notNull().default(""),
+    description: text("description").notNull().default(""),
+    pdfUrl: text("pdf_url").notNull(),
+    sourceName: text("source_name").notNull().default(""),
+    sourceUrl: text("source_url").notNull().default(""),
+    orderIndex: integer("order_index").notNull().default(0),
+    createdAt: text("created_at").notNull().default(createdAt),
+  },
+  (t) => [index("textbooks_course_idx").on(t.courseId, t.orderIndex)]
+);
+
+export type Textbook = typeof textbooksTable.$inferSelect;

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArrowRight, FileText, ListChecks, PenLine, Scale } from "lucide-react";
 import { Reveal } from "@/components/Motion";
 import { cn } from "@/lib/utils";
+import LibraryLink from "@/components/LibraryLink";
 
 /**
  * The two ways to study a course, kept apart: a multiple-choice quiz run by the
@@ -58,6 +59,7 @@ export default function StudyModes({ slug, questionCount, quizHref }: { slug: st
           />
         ) : null}
       </div>
+      <LibraryLink slug={slug} />
     </Reveal>
   );
 }
