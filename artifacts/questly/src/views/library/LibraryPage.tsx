@@ -3,7 +3,8 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
-import { ArrowLeft, BookOpen, ExternalLink } from "lucide-react";
+import { ArrowLeft, ExternalLink } from "lucide-react";
+import BookCoverArt from "@/components/reader/BookCoverArt";
 
 import ButtonLink from "@/components/ui/ButtonLink";
 import { Reveal, Stagger, StaggerItem } from "@/components/Motion";
@@ -87,20 +88,10 @@ function BookCover({ book, colors }: { book: Book; colors: string[] }) {
     <div className="flex flex-col gap-2">
       <Link
         href={"/read/" + book.id}
-        className="group relative block aspect-[3/4] overflow-hidden rounded-r-[8px] rounded-l-[3px] shadow-[0_10px_24px_-10px_rgba(0,0,0,0.55)] transition-transform duration-300 hover:-translate-y-1 hover:rotate-[-1deg]"
+        className="group relative block aspect-[3/4] overflow-hidden rounded-r-[8px] rounded-l-[3px] ring-1 ring-black/15 shadow-[0_2px_4px_rgba(0,0,0,0.18),0_14px_28px_-10px_rgba(0,0,0,0.6)] transition-transform duration-300 hover:-translate-y-1 hover:rotate-[-1deg]"
         style={{ background: "linear-gradient(135deg, " + colors[0] + ", " + colors[1] + ")" }}
       >
-        <span className="absolute inset-y-0 left-0 w-3 bg-gradient-to-r from-black/35 to-transparent" />
-        <span className="absolute inset-y-0 left-3 w-px bg-white/15" />
-        <span className="absolute inset-x-4 top-4 h-px bg-[#e9d9a8]/60" />
-        <span className="absolute inset-x-4 bottom-4 h-px bg-[#e9d9a8]/60" />
-        <div className="absolute inset-0 flex flex-col justify-between p-5 pl-6 text-[#f6ecd2]">
-          <BookOpen className="h-5 w-5 opacity-80" />
-          <div>
-            <h3 className="font-display text-[1.05rem] font-semibold leading-snug">{book.title}</h3>
-            {book.author && <p className="mt-1.5 text-[11px] uppercase tracking-[0.08em] opacity-75">{book.author}</p>}
-          </div>
-        </div>
+        <BookCoverArt id={book.id} title={book.title} author={book.author} colors={colors} />
         <span className="absolute inset-0 bg-gradient-to-tr from-transparent via-white/0 to-white/10 opacity-0 transition-opacity group-hover:opacity-100" />
       </Link>
       {book.description && <p className="line-clamp-2 text-[12.5px] leading-snug text-muted-foreground">{book.description}</p>}

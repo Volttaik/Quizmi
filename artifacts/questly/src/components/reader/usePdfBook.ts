@@ -5,15 +5,55 @@ import { useCallback, useEffect, useRef, useState } from "react";
 const PDFJS_BASE = "https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
-async function loadPdfjs(): Promise<any> {
-  const lib: any = await import(/* webpackIgnore: true */ PDFJS_BASE + "/pdf.min.mjs");
-  lib.GlobalWorkerOptions.workerSrc = PDFJS_BASE + "/pdf.worker.min.mjs";
-  return lib;
+let pdfjsPromise: Promise<any> | null = null;
+export function loadPdfjs(): Promise<any> {
+  if (!pdfjsPromise) {
+    pdfjsPromise = import(/* webpackIgnore: true */ PDFJS_BASE + "/pdf.min.mjs").then((lib: any) => {
+      lib.GlobalWorkerOptions.workerSrc = PDFJS_BASE + "/pdf.worker.min.mjs";
+      return lib;
+    });
+  }
+  return pdfjsPromise;
+}
+
+/** Largest canvas we draw, in pixels — keeps phones from running out of memory. */
+const MAX_PIXELS = 4096 * 4096;
+
+/**
+ * How many canvas pixels to draw per CSS pixel. We supersample well beyond
+ * the screen's own density so text stays razor sharp, even when zoomed.
+ */
+function renderDensity() {
+  const dpr = window.devicePixelRatio || 1;
+  return Math.min(4, Math.max(2.5, dpr * 2));
+}
+
+/** Draws one PDF page to a lossless PNG and returns an object URL for it. */
+export async function renderPageToUrl(page: any, cssHeight: number): Promise<string | null> {
+  const base = page.getViewport({ scale: 1 });
+  let scale = (cssHeight * renderDensity()) / base.height;
+  const pixels = base.width * base.height * scale * scale;
+  if (pixels > MAX_PIXELS) scale *= Math.sqrt(MAX_PIXELS / pixels);
+  const viewport = page.getViewport({ scale });
+  const canvas = document.createElement("canvas");
+  canvas.width = Math.ceil(viewport.width);
+  canvas.height = Math.ceil(viewport.height);
+  const ctx = canvas.getContext("2d", { alpha: false });
+  if (!ctx) return null;
+  ctx.imageSmoothingEnabled = true;
+  ctx.imageSmoothingQuality = "high";
+  ctx.fillStyle = "#ffffff";
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  await page.render({ canvasContext: ctx, viewport, intent: "print" }).promise;
+  const blob: Blob | null = await new Promise((resolve) => canvas.toBlob(resolve, "image/png"));
+  canvas.width = 0;
+  canvas.height = 0;
+  return blob ? URL.createObjectURL(blob) : null;
 }
 
 /**
- * Opens a PDF with pdf.js and renders pages on demand to images, so the
- * reader can flip between them like paper. Rendered pages are cached.
+ * Opens a PDF with pdf.js and renders pages on demand to high-resolution,
+ * lossless images, so the reader can flip between them like paper.
  */
 export function usePdfBook(src: string) {
   const docRef = useRef<any>(null);
@@ -24,6 +64,11 @@ export function usePdfBook(src: string) {
   const [ratio, setRatio] = useState(0.707);
   const [error, setError] = useState<string | null>(null);
   const [, setVersion] = useState(0);
+
+  const clearCache = useCallback(() => {
+    cache.current.forEach((url) => URL.revokeObjectURL(url));
+    cache.current.clear();
+  }, []);
 
   useEffect(() => {
     let alive = true;
@@ -46,39 +91,33 @@ export function usePdfBook(src: string) {
       alive = false;
       docRef.current?.destroy?.();
       docRef.current = null;
+      clearCache();
     };
-  }, [src]);
+  }, [src, clearCache]);
 
   const ensure = useCallback(async (n: number, height: number) => {
     const doc = docRef.current;
     if (!doc || n < 1 || n > doc.numPages || height <= 0) return;
-    if (Math.abs(heightRef.current - height) > height * 0.25) {
-      cache.current.clear();
+    // Re-render when the page grows noticeably, so it never gets upscaled.
+    if (height > heightRef.current * 1.1 || height < heightRef.current * 0.5) {
+      clearCache();
       heightRef.current = height;
     }
     if (cache.current.has(n) || pending.current.has(n)) return;
     pending.current.add(n);
     try {
       const page = await doc.getPage(n);
-      const base = page.getViewport({ scale: 1 });
-      const scale = (height * Math.min(window.devicePixelRatio || 1, 2)) / base.height;
-      const viewport = page.getViewport({ scale });
-      const canvas = document.createElement("canvas");
-      canvas.width = Math.floor(viewport.width);
-      canvas.height = Math.floor(viewport.height);
-      const ctx = canvas.getContext("2d");
-      if (!ctx) return;
-      ctx.fillStyle = "#fffdf6";
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
-      await page.render({ canvasContext: ctx, viewport }).promise;
-      cache.current.set(n, canvas.toDataURL("image/jpeg", 0.86));
-      setVersion((v) => v + 1);
+      const url = await renderPageToUrl(page, heightRef.current);
+      if (url) {
+        cache.current.set(n, url);
+        setVersion((v) => v + 1);
+      }
     } catch (e) {
       console.error(e);
     } finally {
       pending.current.delete(n);
     }
-  }, []);
+  }, [clearCache]);
 
   const get = useCallback((n: number) => cache.current.get(n), []);
 

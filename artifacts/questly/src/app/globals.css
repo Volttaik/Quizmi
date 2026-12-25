@@ -823,3 +823,52 @@ a,
 .dark .hero-stage {
   background: linear-gradient(180deg, hsl(262 40% 12%) 0%, hsl(var(--background)) 78%);
 }
+
+
+/*
+ * Visibility pass — bolder text, firmer borders and defined shadow edges so
+ * every surface separates clearly from the canvas behind it.
+ */
+:root {
+  --foreground: 258 45% 8%;
+  --muted-foreground: 258 16% 30%;
+  --border: 258 22% 78%;
+  --input: 258 22% 74%;
+  --edge-shadow: 0 0 0 1px hsl(258 40% 15% / 0.1), 0 1px 2px hsl(258 45% 12% / 0.14), 0 4px 12px -2px hsl(258 50% 20% / 0.16);
+  --shadow-sm: 0 0 0 1px hsl(258 40% 15% / 0.08), 0 1px 3px hsl(258 45% 12% / 0.16), 0 2px 6px hsl(258 45% 12% / 0.1);
+  --shadow: 0 0 0 1px hsl(258 40% 15% / 0.08), 0 2px 4px -1px hsl(258 45% 12% / 0.14), 0 8px 20px -6px hsl(262 50% 25% / 0.2);
+  --shadow-md: 0 0 0 1px hsl(258 40% 20% / 0.08), 0 4px 10px -2px hsl(258 50% 20% / 0.14), 0 16px 34px -10px hsl(262 60% 30% / 0.26);
+  --shadow-lg: 0 0 0 1px hsl(258 40% 20% / 0.08), 0 10px 24px -6px hsl(258 50% 20% / 0.18), 0 28px 56px -18px hsl(262 70% 35% / 0.34);
+}
+
+.dark {
+  --muted-foreground: 258 14% 80%;
+  --border: 260 18% 30%;
+  --input: 260 18% 34%;
+  --edge-shadow: 0 0 0 1px hsl(0 0% 100% / 0.08), 0 2px 4px hsl(0 0% 0% / 0.5), 0 8px 20px -6px hsl(0 0% 0% / 0.6);
+}
+
+@layer base {
+  body {
+    font-weight: 600;
+  }
+  h1, h2, h3, h4, h5, h6, strong, b, th {
+    font-weight: 800;
+  }
+  input, textarea, select, button {
+    font-weight: inherit;
+  }
+}
+
+@layer components {
+  .bg-card,
+  .bg-popover,
+  .bg-surface {
+    box-shadow: var(--edge-shadow);
+  }
+}
+
+/* Lift light and regular weights everywhere so all text reads as bold. */
+.font-thin, .font-extralight, .font-light, .font-normal { font-weight: 600; }
+.font-medium { font-weight: 650; }
+.font-semibold { font-weight: 700; }
