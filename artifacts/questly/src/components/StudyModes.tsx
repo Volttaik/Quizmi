@@ -9,7 +9,7 @@ import LibraryLink from "@/components/LibraryLink";
 
 /**
  * The two ways to study a course, kept apart: a multiple-choice quiz run by the
- * exam engine, and written problem questions marked against a marking scheme.
+ * exam engine, and written past questions marked against a marking scheme.
  */
 export default function StudyModes({ slug, questionCount, quizHref }: { slug: string; questionCount: number; quizHref: string }) {
   const [problems, setProblems] = useState<number | null>(null);
@@ -46,7 +46,7 @@ export default function StudyModes({ slug, questionCount, quizHref }: { slug: st
             href={"/courses/" + slug + "/problems"}
             icon={<Scale className="h-5 w-5" />}
             eyebrow="Mode 2"
-            title="Problem questions"
+            title="Past questions"
             body={`${problems} exam-style scenarios. Write your full answer and get marked out of 20 against the marking scheme, or print them as an exam paper.`}
             cta="Answer problems"
             accent

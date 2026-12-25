@@ -337,3 +337,32 @@ export const textbooksTable = sqliteTable(
 );
 
 export type Textbook = typeof textbooksTable.$inferSelect;
+
+/* ────────────────────────────────────────────────────────────────────────────
+ * Past question papers
+ *
+ * Real university examination papers, offered only to download or print for
+ * practice. No answers or grading. Hosted PDFs are proxied through
+ * /api/papers/[id]/pdf; papers shipped in /public use a relative pdf_url.
+ * ──────────────────────────────────────────────────────────────────────────── */
+
+export const pastPapersTable = sqliteTable(
+  "past_papers",
+  {
+    id: integer("id").primaryKey({ autoIncrement: true }),
+    courseId: integer("course_id")
+      .notNull()
+      .references(() => coursesTable.id, { onDelete: "cascade" }),
+    title: text("title").notNull(),
+    institution: text("institution").notNull().default(""),
+    session: text("session").notNull().default(""),
+    pdfUrl: text("pdf_url").notNull(),
+    sourceName: text("source_name").notNull().default(""),
+    sourceUrl: text("source_url").notNull().default(""),
+    orderIndex: integer("order_index").notNull().default(0),
+    createdAt: text("created_at").notNull().default(createdAt),
+  },
+  (t) => [index("past_papers_course_idx").on(t.courseId, t.orderIndex)]
+);
+
+export type PastPaper = typeof pastPapersTable.$inferSelect;
